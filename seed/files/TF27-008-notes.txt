@@ -1,0 +1,9 @@
+Team 08 | TF27-008
+Water demand forecasting
+
+A field log learns how fast each plot dries after irrigation. Farmers see the predicted water need alongside a confidence band.
+
+Demonstration
+Compare plots after a simulated rain shower.
+
+This is a fictional submission for testing.

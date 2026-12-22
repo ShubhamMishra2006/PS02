@@ -1,0 +1,32 @@
+services:
+  portal:
+    build: .
+    init: true
+    env_file:
+      - .env
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3000"
+      DEMO_MODE: "false"
+      DB_PATH: /app/var/live.sqlite
+      SEED_PATH: /app/private/records.json
+      FILE_ROOT: /app/private/files
+    ports:
+      - "127.0.0.1:3002:3000"
+    volumes:
+      - event-data:/app/var
+      - ./private:/app/private:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    ulimits:
+      nofile:
+        soft: 16384
+        hard: 32768
+volumes:
+  event-data:

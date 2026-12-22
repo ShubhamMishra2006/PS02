@@ -1,0 +1,9 @@
+Team 12 | TF27-012
+Practice without a constant internet connection
+
+A practice app downloads a small set of exercises and hints. It records answers locally and syncs each attempt once when the connection returns.
+
+Demonstration
+Complete an exercise offline. Reconnect twice and verify that the dashboard counts it once.
+
+This is a fictional submission for testing.

@@ -1,0 +1,30 @@
+{
+  "name": "techfiesta-ps02",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Meeting scheduling | TechFiesta 2027",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server.js --demo",
+    "dev": "node server.js --preview",
+    "test": "node --test \"tests/*.test.js\"",
+    "load": "node tests/load.js",
+    "migrate": "node server.js --migrate",
+    "seed": "node server.js --seed",
+    "demo": "node tools/demo.js",
+    "setup": "node tools/setup.js",
+    "check": "node tools/setup.js check",
+    "connect": "node tools/connect.js",
+    "trial": "node tools/trial.js",
+    "live": "node server.js --local-live",
+    "production": "node server.js --production",
+    "preflight": "node tools/setup.js production",
+    "provision": "node server.js --production --seed",
+    "panels": "node tests/panel-load.js",
+    "sustain": "node tests/sustain.js",
+    "smoke": "node tools/smoke.js"
+  }
+}

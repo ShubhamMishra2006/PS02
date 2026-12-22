@@ -1,0 +1,9 @@
+Team 09 | TF27-009
+Fraud alerts for digital payments
+
+An analyst queue ranks simulated payment anomalies. Each alert includes the two largest contributing signals and a link to an anonymised transaction timeline.
+
+Demonstration
+Review a sudden change in transaction frequency.
+
+This is a fictional submission for testing.

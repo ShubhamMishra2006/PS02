@@ -1,0 +1,9 @@
+Team 05 | TF27-005
+Emergency bed coordination
+
+A transfer desk displays verified ICU capacity and the age of every update. Stale entries trigger a phone confirmation before a transfer is proposed.
+
+Demonstration
+Change the timestamp of a bed update and inspect the warning.
+
+This is a fictional submission for testing.

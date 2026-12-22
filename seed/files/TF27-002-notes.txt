@@ -1,0 +1,9 @@
+Team 02 | TF27-002
+Emergency bed coordination
+
+An availability board pairs requests with verified beds by specialty. A short reservation window protects the last bed while the receiving coordinator confirms the transfer.
+
+Demonstration
+Send two requests for the same bed and follow the waiting request when the first reservation expires.
+
+This is a fictional submission for testing.

@@ -1,0 +1,9 @@
+Team 06 | TF27-006
+Water demand forecasting
+
+An edge sensor estimates available soil moisture. The dashboard combines its readings with forecast rainfall to recommend a daily watering window.
+
+Demonstration
+Remove a sensor reading and inspect the fallback estimate.
+
+This is a fictional submission for testing.

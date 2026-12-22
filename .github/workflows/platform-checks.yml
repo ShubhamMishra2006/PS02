@@ -1,0 +1,37 @@
+name: Platform checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: .\SETUP-WINDOWS.bat
+        shell: cmd
+      - run: node tools/smoke.js
+      - run: npm.cmd test
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare throwaway offline settings
+        run: |
+          mkdir -p private/files
+          printf 'APP_SECRET=%s\n' "$(openssl rand -hex 32)" > .env
+          echo 'APP_ORIGIN=https://portal.invalid' >> .env
+          echo 'ADMIN_EMAIL=admin@ci.localdomain' >> .env
+          echo 'MAIL_FROM=mail@ci.localdomain' >> .env
+          echo 'RESEND_API_KEY=offline' >> .env
+      - run: docker compose config --quiet
+      - run: docker compose up -d --build --wait --wait-timeout 150
+      - run: |
+          curl -fsS http://127.0.0.1:3002/api/health | grep '"ok":true'
+          curl -fsS http://127.0.0.1:3002/api/me | grep '"demo":false'
+          docker compose exec -T portal node -e "if(require('fs').existsSync('.env') || process.getuid()===0) process.exit(1)"
+      - if: always()
+        run: docker compose down

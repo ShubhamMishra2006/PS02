@@ -1,0 +1,9 @@
+Team 15 | TF27-015
+Crop quality at collection
+
+A portable inspection station lets operators grade produce offline. A sync log tracks records awaiting upload.
+
+Demonstration
+Reconnect two collection stations and compare their sync logs.
+
+This is a fictional submission for testing.

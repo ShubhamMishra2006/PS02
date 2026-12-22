@@ -1,0 +1,139 @@
+{
+  "product": "Meeting scheduling",
+  "scope": "Local synthetic HTTP, no external providers",
+  "node": "v24.24.0",
+  "platform": "linux x64",
+  "availableCPUs": 9,
+  "sessions": 1000,
+  "streamsAtEnd": 1000,
+  "streamDrops": 0,
+  "expired": 0,
+  "peakInFlight": 344,
+  "setupRequests": 4000,
+  "setupSeconds": 14.71,
+  "logoutChecks": 1000,
+  "logoutFailures": 0,
+  "requestedSeconds": 180,
+  "elapsedSeconds": 180,
+  "targetSecondsBetweenStarts": 5,
+  "requests": 35912,
+  "p50_ms": 50,
+  "p95_ms": 782,
+  "p99_ms": 1493,
+  "max_ms": 1995,
+  "failed": 0,
+  "bytes": 511085243,
+  "requestsPerSecond": 199.5,
+  "operations": [
+    {
+      "name": "Teams",
+      "requests": 5985,
+      "p50_ms": 51,
+      "p95_ms": 768,
+      "p99_ms": 1484,
+      "max_ms": 1968,
+      "errors": 0
+    },
+    {
+      "name": "Identity",
+      "requests": 5987,
+      "p50_ms": 50,
+      "p95_ms": 777,
+      "p99_ms": 1493,
+      "max_ms": 1993,
+      "errors": 0
+    },
+    {
+      "name": "Profile",
+      "requests": 5984,
+      "p50_ms": 50,
+      "p95_ms": 784,
+      "p99_ms": 1481,
+      "max_ms": 1993,
+      "errors": 0
+    },
+    {
+      "name": "Slide",
+      "requests": 5986,
+      "p50_ms": 49,
+      "p95_ms": 769,
+      "p99_ms": 1532,
+      "max_ms": 1968,
+      "errors": 0
+    },
+    {
+      "name": "Calendar",
+      "requests": 5986,
+      "p50_ms": 50,
+      "p95_ms": 785,
+      "p99_ms": 1497,
+      "max_ms": 1968,
+      "errors": 0
+    },
+    {
+      "name": "Preference save",
+      "requests": 5984,
+      "p50_ms": 50,
+      "p95_ms": 768,
+      "p99_ms": 1534,
+      "max_ms": 1995,
+      "errors": 0
+    }
+  ],
+  "intervals": [
+    {
+      "elapsed_s": 30,
+      "activeStreams": 1000,
+      "requests": 5723,
+      "p50_ms": 50,
+      "p95_ms": 667,
+      "p99_ms": 1223,
+      "max_ms": 1475
+    },
+    {
+      "elapsed_s": 60,
+      "activeStreams": 1000,
+      "requests": 6181,
+      "p50_ms": 58,
+      "p95_ms": 731,
+      "p99_ms": 1356,
+      "max_ms": 1603
+    },
+    {
+      "elapsed_s": 90,
+      "activeStreams": 1000,
+      "requests": 5871,
+      "p50_ms": 31,
+      "p95_ms": 412,
+      "p99_ms": 597,
+      "max_ms": 695
+    },
+    {
+      "elapsed_s": 120,
+      "activeStreams": 1000,
+      "requests": 6175,
+      "p50_ms": 51,
+      "p95_ms": 1087,
+      "p99_ms": 1470,
+      "max_ms": 1552
+    },
+    {
+      "elapsed_s": 150,
+      "activeStreams": 1000,
+      "requests": 5964,
+      "p50_ms": 82,
+      "p95_ms": 1592,
+      "p99_ms": 1911,
+      "max_ms": 1995
+    },
+    {
+      "elapsed_s": 180,
+      "activeStreams": 1000,
+      "requests": 5998,
+      "p50_ms": 35,
+      "p95_ms": 324,
+      "p99_ms": 468,
+      "max_ms": 655
+    }
+  ]
+}

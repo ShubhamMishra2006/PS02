@@ -1,0 +1,9 @@
+Team 10 | TF27-010
+Small business cash flow
+
+A weekly cash planner combines recurring invoices with a range of possible sales. Owners can move a payment date to see the impact on reserves.
+
+Demonstration
+Delay an invoice by seven days and compare the lowest predicted balance.
+
+This is a fictional submission for testing.

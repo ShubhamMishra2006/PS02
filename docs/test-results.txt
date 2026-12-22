@@ -1,0 +1,59 @@
+✔ Mock Google OAuth binds state to one session and stores only encrypted refresh data (470.636857ms)
+✔ Mock Calendar transport tests pending conferences, failure, retry, update, discrepancy and cancellation (1302.019895ms)
+✔ Disconnected organizer keeps a failed booking reserved for safe retry (2780.723666ms)
+✔ Admin Meet test creates an invitation-free event, moves, checks and cleans it up (888.717413ms)
+✔ Heartbeat catches up after scheduler delays, expires revoked requests and removes closed streams (562.604673ms)
+✔ Private settings stay out of the demo and each mode uses its own database (677.342088ms)
+✔ No demo addresses enter the trial and its admin cannot be a judge (4.187113ms)
+✔ Role checks, loopback origin and hostname, local cookies and Resend status are enforced (7185.055404ms)
+✔ Judges cannot access provider checks and private files are never static assets (2491.515933ms)
+✔ Repeated reads see the latest file, dropped access, withdrawals and large streamed attachments (10503.849799ms)
+✔ Event roster rejects inactive judges, unverified teams and invalid domains before import (9.53506ms)
+✔ The per-process mail limiter spaces concurrent provider calls and preserves their request IDs (711.071174ms)
+✔ Reopening a file database preserves the demo roster and migrations without duplicate records (486.900735ms)
+✔ Window boundaries and conversion to UTC, durations, buffer, deadline and role checks (2266.736511ms)
+✔ Private form updates preserve ranking and notes. Only the leader may submit (4694.609749ms)
+✔ Invites are personalized and idempotent. Only nonrespondents get a daily reminder (3611.696142ms)
+✔ Shared-panel matching, ranked suggestions, no shared slot and missing response confirmation (338.588044ms)
+✔ Bulk review rejects conflicts atomically, including simultaneous judges and stale preferences (580.03237ms)
+✔ Two admin sessions racing for a judge or the same team cannot double-book (1206.503878ms)
+✔ Buffer applies across windows, even if the meeting ends at the other start (138.227449ms)
+✔ Book, update same event, isolate calendars, notify all attendees and cancel (395.449765ms)
+✔ Judge completion and absence require assignment. Reminder jobs deduplicate (78.548038ms)
+Delivery failed for job 2 Mail service daily limit reached. Retry tomorrow.
+Delivery failed for job 3 Mail service daily limit reached. Retry tomorrow.
+Delivery failed for job 4 Mail service daily limit reached. Retry tomorrow.
+✔ Daily email quota and failed mail retry never erase a reservation (90.94154ms)
+✔ Failed move holds the original slot until Calendar confirms the change (258.242806ms)
+✔ Failed cancel holds the original slot until Calendar confirms the change (409.370657ms)
+✔ The approved temple login keeps the animation and omits pause and preview switches (14.024629ms)
+✔ Registered email, role controls and live sign-in with no demo prompts (380.777256ms)
+✔ Rendered judge controls request and verify a single code and load the correct session (843.877516ms)
+✔ Rendered team controls request and verify a single code and load the correct session (4537.163597ms)
+✔ Rendered admin controls request and verify a single code and load the correct session (3745.052454ms)
+✔ Incorrect code shows feedback, re-enables controls and allows correction or change of email (193.674971ms)
+✔ Resend waits for the cooldown, invalidates the previous code and signs in with the replacement (576.744655ms)
+✔ Only the specified workflow is enabled, including for a signed-in organizer (4518.791764ms)
+✔ Each app owns its sign-in cookie, protects the judge dashboard and restricts team login (2343.508723ms)
+✔ Production settings separate real storage from demo and enforce an HTTPS origin (53.430747ms)
+✔ Team login can see its own schedule but cannot open judge content or manage meetings (1488.060149ms)
+✔ Two bookings through simulated OAuth with guests reject a reused Meet URL, then recover and notify once (8352.009076ms)
+✔ Four animated domain headers use approved symbols, a statue and correct judge identity (2961.760608ms)
+✔ Team gets its own track, organizer and unknown domains have the event header, logout clears session (1921.483399ms)
+✔ Approved assets are local and the page is selected by the server session (541.392526ms)
+✔ Demo domains and accessible EdTech example files match the four event tracks (811.095585ms)
+Organizer authorization saved. Close this tab and return to VS Code.
+✔ Local bootstrap uses exact loopback redirect, one-time start and scoped Google consent with encrypted storage (421.239516ms)
+✔ Gmail trial rejects account mismatch, sending to unrelated inboxes and production mode (200.72481ms)
+✔ Guided three-role rehearsal uses real HTTP and simulated Google services for private test, OTP, invitations, rankings, booking, move, reminders and cleanup (2581.503581ms)
+OTP mail delivery failed
+✔ Delayed OTP acknowledgement and late failure are reported without exposing a live code (134.95303ms)
+✔ Interrupted Gmail sends require review and a deliberate retry (73.222752ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22234.887832

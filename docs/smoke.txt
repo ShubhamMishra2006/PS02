@@ -1,0 +1,2 @@
+TechFiesta 2027 | LOCAL DEMO - simulated email | http://127.0.0.1:42473
+TechFiesta v5.0.0 | Animated sign-in assets, launcher, health and admin sign-in passed on linux

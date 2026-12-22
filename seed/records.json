@@ -1,0 +1,1028 @@
+{
+  "judges": [
+    {
+      "id": 1,
+      "external": "J-27-001",
+      "name": "PRO MAN",
+      "email": "judge01@techfiesta.test",
+      "organisation": "Organization 01",
+      "domain": "Healthcare",
+      "active": true
+    },
+    {
+      "id": 2,
+      "external": "J-27-002",
+      "name": "Judge 02",
+      "email": "judge02@techfiesta.test",
+      "organisation": "Organization 02",
+      "domain": "Healthcare",
+      "active": true
+    },
+    {
+      "id": 3,
+      "external": "J-27-003",
+      "name": "Judge 03",
+      "email": "judge03@techfiesta.test",
+      "organisation": "Organization 03",
+      "domain": "Agriculture",
+      "active": true
+    },
+    {
+      "id": 4,
+      "external": "J-27-004",
+      "name": "Judge 04",
+      "email": "judge04@techfiesta.test",
+      "organisation": "Organization 04",
+      "domain": "FinTech",
+      "active": true
+    },
+    {
+      "id": 5,
+      "external": "J-27-005",
+      "name": "Judge 05",
+      "email": "judge05@techfiesta.test",
+      "organisation": "Organization 05",
+      "domain": "EdTech",
+      "active": true
+    },
+    {
+      "id": 6,
+      "external": "J-27-006",
+      "name": "Judge 06",
+      "email": "judge06@techfiesta.test",
+      "organisation": "Organization 06",
+      "domain": "Agriculture",
+      "active": true
+    },
+    {
+      "id": 7,
+      "external": "J-27-007",
+      "name": "Judge 07",
+      "email": "judge07@techfiesta.test",
+      "organisation": "Organization 07",
+      "domain": "FinTech",
+      "active": true
+    },
+    {
+      "id": 8,
+      "external": "J-27-008",
+      "name": "Judge 08",
+      "email": "judge08@techfiesta.test",
+      "organisation": "Organization 08",
+      "domain": "EdTech",
+      "active": true
+    },
+    {
+      "id": 9,
+      "external": "J-27-009",
+      "name": "Judge 09",
+      "email": "judge09@techfiesta.test",
+      "organisation": "Organization 09",
+      "domain": "Healthcare",
+      "active": false
+    },
+    {
+      "id": 10,
+      "external": "J-27-010",
+      "name": "Judge 10",
+      "email": "judge10@techfiesta.test",
+      "organisation": "Organization 10",
+      "domain": "EdTech",
+      "active": true
+    }
+  ],
+  "teams": [
+    {
+      "id": 1,
+      "external": "TF27-001",
+      "name": "Team 01",
+      "college": "Institute 01",
+      "problem": "HC-07",
+      "abstract": "Five simulated hospitals train a shared risk model. Each hospital keeps its records on site and sends a clipped model update. A comparison view tracks changes in recall for each hospital.",
+      "url": "https://example.org/?project=TF27-001",
+      "registered": true,
+      "paid": true,
+      "members": [
+        {
+          "name": "Member 01",
+          "role": "Team lead",
+          "email": "tf27-001.member1@example.test",
+          "phone": "+91 00000 00003"
+        },
+        {
+          "name": "Member 02",
+          "role": "Developer",
+          "email": "tf27-001.member2@example.test",
+          "phone": null
+        },
+        {
+          "name": "Member 03",
+          "role": "Researcher",
+          "email": "tf27-001.member3@example.test",
+          "phone": null
+        }
+      ],
+      "files": [
+        {
+          "key": "TF27-001-1.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-001-2.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-001-3.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-001-4.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-001.pptx",
+          "kind": "ppt"
+        },
+        {
+          "key": "TF27-001-notes.txt",
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "external": "TF27-002",
+      "name": "Team 02",
+      "college": "Institute 02",
+      "problem": "HC-02",
+      "abstract": "An availability board pairs requests with verified beds by specialty. A short reservation window protects the last bed while the receiving coordinator confirms the transfer.",
+      "url": "https://example.org/?project=TF27-002",
+      "registered": true,
+      "paid": true,
+      "members": [
+        {
+          "name": "Member 04",
+          "role": "Team lead",
+          "email": "tf27-002.member1@example.test",
+          "phone": "+91 00000 00006"
+        },
+        {
+          "name": "Member 05",
+          "role": "Developer",
+          "email": "tf27-002.member2@example.test",
+          "phone": null
+        },
+        {
+          "name": "Member 06",
+          "role": "Researcher",
+          "email": "tf27-002.member3@example.test",
+          "phone": null
+        }
+      ],
+      "files": [
+        {
+          "key": "TF27-002-1.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-002-2.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-002-3.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-002-4.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-002.pptx",
+          "kind": "ppt"
+        },
+        {
+          "key": "TF27-002-notes.txt",
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "external": "TF27-003",
+      "name": "Team 03",
+      "college": "Institute 03",
+      "problem": "HC-05",
+      "abstract": "A lightweight reminder queue stores preferred languages and contact windows. A missed follow-up appears in a coordinator inbox for a personal call.",
+      "url": "https://example.org/?project=TF27-003",
+      "registered": true,
+      "paid": true,
+      "members": [
+        {
+          "name": "Member 07",
+          "role": "Team lead",
+          "email": "tf27-003.member1@example.test",
+          "phone": "+91 00000 00009"
+        },
+        {
+          "name": "Member 08",
+          "role": "Developer",
+          "email": "tf27-003.member2@example.test",
+          "phone": null
+        },
+        {
+          "name": "Member 09",
+          "role": "Researcher",
+          "email": "tf27-003.member3@example.test",
+          "phone": null
+        }
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "external": "TF27-004",
+      "name": "Team 04",
+      "college": "Institute 04",
+      "problem": "HC-07",
+      "abstract": "A local training simulator compares different hospital populations. Each site can inspect its own results and pause updates when its data quality drops.",
+      "url": "https://example.org/?project=TF27-004",
+      "registered": true,
+      "paid": true,
+      "members": [
+        {
+          "name": "Member 10",
+          "role": "Team lead",
+          "email": "tf27-004.member1@example.test",
+          "phone": "+91 00000 00012"
+        },
+        {
+          "name": "Member 11",
+          "role": "Developer",
+          "email": "tf27-004.member2@example.test",
+          "phone": null
+        },
+        {
+          "name": "Member 12",
+          "role": "Researcher",
+          "email": "tf27-004.member3@example.test",
+          "phone": null
+        }
+      ],
+      "files": [
+        {
+          "key": "TF27-004-1.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-004-2.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-004-3.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-004-4.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-004.pptx",
+          "kind": "ppt"
+        },
+        {
+          "key": "TF27-004-notes.txt",
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "external": "TF27-005",
+      "name": "Team 05",
+      "college": "Institute 05",
+      "problem": "HC-02",
+      "abstract": "A transfer desk displays verified ICU capacity and the age of every update. Stale entries trigger a phone confirmation before a transfer is proposed.",
+      "url": "https://example.org/?project=TF27-005",
+      "registered": true,
+      "paid": true,
+      "members": [
+        {
+          "name": "Member 13",
+          "role": "Team lead",
+          "email": "tf27-005.member1@example.test",
+          "phone": "+91 00000 00015"
+        },
+        {
+          "name": "Member 14",
+          "role": "Developer",
+          "email": "tf27-005.member2@example.test",
+          "phone": null
+        },
+        {
+          "name": "Member 15",
+          "role": "Researcher",
+          "email": "tf27-005.member3@example.test",
+          "phone": null
+        }
+      ],
+      "files": [
+        {
+          "key": "TF27-005-1.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-005-2.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-005-3.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-005-4.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-005.pptx",
+          "kind": "ppt"
+        },
+        {
+          "key": "TF27-005-notes.txt",
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "external": "TF27-006",
+      "name": "Team 06",
+      "college": "Institute 06",
+      "problem": "AG-01",
+      "abstract": "An edge sensor estimates available soil moisture. The dashboard combines its readings with forecast rainfall to recommend a daily watering window.",
+      "url": "https://example.org/?project=TF27-006",
+      "registered": true,
+      "paid": true,
+      "members": [
+        {
+          "name": "Member 16",
+          "role": "Team lead",
+          "email": "tf27-006.member1@example.test",
+          "phone": "+91 00000 00018"
+        },
+        {
+          "name": "Member 17",
+          "role": "Developer",
+          "email": "tf27-006.member2@example.test",
+          "phone": null
+        },
+        {
+          "name": "Member 18",
+          "role": "Researcher",
+          "email": "tf27-006.member3@example.test",
+          "phone": null
+        }
+      ],
+      "files": [
+        {
+          "key": "TF27-006-1.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-006-2.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-006-3.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-006-4.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-006.pptx",
+          "kind": "ppt"
+        },
+        {
+          "key": "TF27-006-notes.txt",
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "external": "TF27-007",
+      "name": "Team 07",
+      "college": "Institute 07",
+      "problem": "AG-06",
+      "abstract": "A camera station sorts incoming produce by surface quality. Low-confidence batches are held for an operator and recorded on a local tablet.",
+      "url": "https://example.org/?project=TF27-007",
+      "registered": true,
+      "paid": true,
+      "members": [
+        {
+          "name": "Member 19",
+          "role": "Team lead",
+          "email": "tf27-007.member1@example.test",
+          "phone": "+91 00000 00021"
+        },
+        {
+          "name": "Member 20",
+          "role": "Developer",
+          "email": "tf27-007.member2@example.test",
+          "phone": null
+        },
+        {
+          "name": "Member 21",
+          "role": "Researcher",
+          "email": "tf27-007.member3@example.test",
+          "phone": null
+        }
+      ],
+      "files": [
+        {
+          "key": "TF27-007-1.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-007-2.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-007-3.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-007-4.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-007.pptx",
+          "kind": "ppt"
+        },
+        {
+          "key": "TF27-007-notes.txt",
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "external": "TF27-008",
+      "name": "Team 08",
+      "college": "Institute 08",
+      "problem": "AG-01",
+      "abstract": "A field log learns how fast each plot dries after irrigation. Farmers see the predicted water need alongside a confidence band.",
+      "url": "https://example.org/?project=TF27-008",
+      "registered": true,
+      "paid": true,
+      "members": [
+        {
+          "name": "Member 22",
+          "role": "Team lead",
+          "email": "tf27-008.member1@example.test",
+          "phone": "+91 00000 00024"
+        },
+        {
+          "name": "Member 23",
+          "role": "Developer",
+          "email": "tf27-008.member2@example.test",
+          "phone": null
+        },
+        {
+          "name": "Member 24",
+          "role": "Researcher",
+          "email": "tf27-008.member3@example.test",
+          "phone": null
+        }
+      ],
+      "files": [
+        {
+          "key": "TF27-008-1.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-008-2.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-008-3.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-008-4.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-008.pptx",
+          "kind": "ppt"
+        },
+        {
+          "key": "TF27-008-notes.txt",
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "external": "TF27-009",
+      "name": "Team 09",
+      "college": "Institute 01",
+      "problem": "FT-04",
+      "abstract": "An analyst queue ranks simulated payment anomalies. Each alert includes the two largest contributing signals and a link to an anonymised transaction timeline.",
+      "url": "https://example.org/?project=TF27-009",
+      "registered": true,
+      "paid": true,
+      "members": [
+        {
+          "name": "Member 25",
+          "role": "Team lead",
+          "email": "tf27-009.member1@example.test",
+          "phone": "+91 00000 00027"
+        },
+        {
+          "name": "Member 26",
+          "role": "Developer",
+          "email": "tf27-009.member2@example.test",
+          "phone": null
+        },
+        {
+          "name": "Member 27",
+          "role": "Researcher",
+          "email": "tf27-009.member3@example.test",
+          "phone": null
+        }
+      ],
+      "files": [
+        {
+          "key": "TF27-009-1.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-009-2.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-009-3.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-009-4.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-009.pptx",
+          "kind": "ppt"
+        },
+        {
+          "key": "TF27-009-notes.txt",
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "external": "TF27-010",
+      "name": "Team 10",
+      "college": "Institute 02",
+      "problem": "FT-08",
+      "abstract": "A weekly cash planner combines recurring invoices with a range of possible sales. Owners can move a payment date to see the impact on reserves.",
+      "url": "https://example.org/?project=TF27-010",
+      "registered": true,
+      "paid": true,
+      "members": [
+        {
+          "name": "Member 28",
+          "role": "Team lead",
+          "email": "tf27-010.member1@example.test",
+          "phone": "+91 00000 00030"
+        },
+        {
+          "name": "Member 29",
+          "role": "Developer",
+          "email": "tf27-010.member2@example.test",
+          "phone": null
+        },
+        {
+          "name": "Member 30",
+          "role": "Researcher",
+          "email": "tf27-010.member3@example.test",
+          "phone": null
+        }
+      ],
+      "files": [
+        {
+          "key": "TF27-010-1.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-010-2.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-010-3.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-010-4.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-010.pptx",
+          "kind": "ppt"
+        },
+        {
+          "key": "TF27-010-notes.txt",
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "external": "TF27-011",
+      "name": "Team 11",
+      "college": "Institute 03",
+      "problem": "ED-03",
+      "abstract": "A reader pairs each science diagram with step-by-step descriptions and a keyboard-friendly exercise. A short quiz helps the teacher identify missing concepts.",
+      "url": "https://example.org/?project=TF27-011",
+      "registered": true,
+      "paid": true,
+      "members": [
+        {
+          "name": "Member 31",
+          "role": "Team lead",
+          "email": "tf27-011.member1@example.test",
+          "phone": "+91 00000 00033"
+        },
+        {
+          "name": "Member 32",
+          "role": "Developer",
+          "email": "tf27-011.member2@example.test",
+          "phone": null
+        },
+        {
+          "name": "Member 33",
+          "role": "Researcher",
+          "email": "tf27-011.member3@example.test",
+          "phone": null
+        }
+      ],
+      "files": [
+        {
+          "key": "TF27-011-1.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-011-2.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-011-3.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-011-4.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-011.pptx",
+          "kind": "ppt"
+        },
+        {
+          "key": "TF27-011-notes.txt",
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "external": "TF27-012",
+      "name": "Team 12",
+      "college": "Institute 04",
+      "problem": "ED-09",
+      "abstract": "A practice app downloads a small set of exercises and hints. It records answers locally and syncs each attempt once when the connection returns.",
+      "url": "https://example.org/?project=TF27-012",
+      "registered": true,
+      "paid": true,
+      "members": [
+        {
+          "name": "Member 34",
+          "role": "Team lead",
+          "email": "tf27-012.member1@example.test",
+          "phone": "+91 00000 00036"
+        },
+        {
+          "name": "Member 35",
+          "role": "Developer",
+          "email": "tf27-012.member2@example.test",
+          "phone": null
+        },
+        {
+          "name": "Member 36",
+          "role": "Researcher",
+          "email": "tf27-012.member3@example.test",
+          "phone": null
+        }
+      ],
+      "files": [
+        {
+          "key": "TF27-012-1.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-012-2.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-012-3.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-012-4.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-012.pptx",
+          "kind": "ppt"
+        },
+        {
+          "key": "TF27-012-notes.txt",
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "external": "TF27-013",
+      "name": "Team 13",
+      "college": "Institute 05",
+      "problem": "ED-03",
+      "abstract": "An interactive lesson turns a fraction into a picture, a sentence and an audio explanation. Students can change formats without losing their place.",
+      "url": "https://example.org/?project=TF27-013",
+      "registered": true,
+      "paid": true,
+      "members": [
+        {
+          "name": "Member 37",
+          "role": "Team lead",
+          "email": "tf27-013.member1@example.test",
+          "phone": "+91 00000 00039"
+        },
+        {
+          "name": "Member 38",
+          "role": "Developer",
+          "email": "tf27-013.member2@example.test",
+          "phone": null
+        },
+        {
+          "name": "Member 39",
+          "role": "Researcher",
+          "email": "tf27-013.member3@example.test",
+          "phone": null
+        }
+      ],
+      "files": [
+        {
+          "key": "TF27-013-1.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-013-2.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-013-3.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-013-4.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-013.pptx",
+          "kind": "ppt"
+        },
+        {
+          "key": "TF27-013-notes.txt",
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "external": "TF27-014",
+      "name": "Team 14",
+      "college": "Institute 06",
+      "problem": "FT-04",
+      "abstract": "A payment review workspace groups related alerts to reduce repetitive checks. Analysts can see how decision thresholds change false positives on sample transactions.",
+      "url": "https://example.org/?project=TF27-014",
+      "registered": true,
+      "paid": true,
+      "members": [
+        {
+          "name": "Member 40",
+          "role": "Team lead",
+          "email": "tf27-014.member1@example.test",
+          "phone": "+91 00000 00042"
+        },
+        {
+          "name": "Member 41",
+          "role": "Developer",
+          "email": "tf27-014.member2@example.test",
+          "phone": null
+        },
+        {
+          "name": "Member 42",
+          "role": "Researcher",
+          "email": "tf27-014.member3@example.test",
+          "phone": null
+        }
+      ],
+      "files": [
+        {
+          "key": "TF27-014-1.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-014-2.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-014-3.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-014-4.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-014.pptx",
+          "kind": "ppt"
+        },
+        {
+          "key": "TF27-014-notes.txt",
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "external": "TF27-015",
+      "name": "Team 15",
+      "college": "Institute 07",
+      "problem": "AG-06",
+      "abstract": "A portable inspection station lets operators grade produce offline. A sync log tracks records awaiting upload.",
+      "url": "https://example.org/?project=TF27-015",
+      "registered": true,
+      "paid": false,
+      "members": [
+        {
+          "name": "Member 43",
+          "role": "Team lead",
+          "email": "tf27-015.member1@example.test",
+          "phone": "+91 00000 00045"
+        },
+        {
+          "name": "Member 44",
+          "role": "Developer",
+          "email": "tf27-015.member2@example.test",
+          "phone": null
+        },
+        {
+          "name": "Member 45",
+          "role": "Researcher",
+          "email": "tf27-015.member3@example.test",
+          "phone": null
+        }
+      ],
+      "files": [
+        {
+          "key": "TF27-015-1.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-015-2.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-015-3.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-015-4.png",
+          "kind": "preview"
+        },
+        {
+          "key": "TF27-015.pptx",
+          "kind": "ppt"
+        },
+        {
+          "key": "TF27-015-notes.txt",
+          "kind": "file"
+        }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "HC-07",
+      "domain": "Healthcare",
+      "title": "Federated healthcare intelligence",
+      "description": "Help hospitals train a shared prediction model without moving raw patient records. Compare local and collaborative results, measure privacy risks and handle an unreliable participant."
+    },
+    {
+      "id": "HC-02",
+      "domain": "Healthcare",
+      "title": "Emergency bed coordination",
+      "description": "Help emergency coordinators locate a suitable hospital bed. Account for specialty needs, delayed updates and conflicting requests for the last bed."
+    },
+    {
+      "id": "HC-05",
+      "domain": "Healthcare",
+      "title": "Accessible care reminders",
+      "description": "Help people keep track of follow-up appointments when internet access is limited. Provide multilingual reminders, consent controls and an escalation path for missed visits."
+    },
+    {
+      "id": "AG-01",
+      "domain": "Agriculture",
+      "title": "Water demand forecasting",
+      "description": "Estimate daily irrigation needs for small farms. Use recent soil readings and local weather, account for sensor failures and explain the recommended schedule."
+    },
+    {
+      "id": "AG-06",
+      "domain": "Agriculture",
+      "title": "Crop quality at collection",
+      "description": "Design a low-cost inspection tool for produce collection centres. Show how uncertain classifications reach a human reviewer and keep records usable offline."
+    },
+    {
+      "id": "FT-04",
+      "domain": "FinTech",
+      "title": "Fraud alerts for digital payments",
+      "description": "Identify anomalous transactions from simulated data. Explain each flag to an analyst, evaluate false positives and keep identifiers private."
+    },
+    {
+      "id": "FT-08",
+      "domain": "FinTech",
+      "title": "Small business cash flow",
+      "description": "Forecast short-term cash requirements for small merchants using irregular sales records. Make uncertainty and missing data visible."
+    },
+    {
+      "id": "ED-03",
+      "domain": "EdTech",
+      "title": "Accessible lessons for mixed classrooms",
+      "description": "Make a lesson accessible to students who learn in different ways. Provide an equivalent text explanation for key visuals and a way to check understanding."
+    },
+    {
+      "id": "ED-09",
+      "domain": "EdTech",
+      "title": "Practice without a constant internet connection",
+      "description": "Help students practise when connectivity drops. Keep feedback available offline and avoid duplicate submissions when the device reconnects."
+    }
+  ],
+  "assignments": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      8,
+      13
+    ]
+  ]
+}

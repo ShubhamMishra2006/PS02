@@ -1,0 +1,9 @@
+Team 01 | TF27-001
+Federated healthcare intelligence
+
+Five simulated hospitals train a shared risk model. Each hospital keeps its records on site and sends a clipped model update. A comparison view tracks changes in recall for each hospital.
+
+Demonstration
+Disconnect one hospital during a training round and compare recall with the local baseline.
+
+This is a fictional submission for testing.

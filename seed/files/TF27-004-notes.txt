@@ -1,0 +1,9 @@
+Team 04 | TF27-004
+Federated healthcare intelligence
+
+A local training simulator compares different hospital populations. Each site can inspect its own results and pause updates when its data quality drops.
+
+Demonstration
+Simulate a data quality failure at a single site.
+
+This is a fictional submission for testing.

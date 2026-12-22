@@ -1,0 +1,56 @@
+{
+  "scope": "Synthetic loopback HTTP, simulated Calendar and email. Admin traffic excluded from wave counts.",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "judges": 500,
+  "leaders": 500,
+  "bookings": 500,
+  "batches": 5,
+  "bookingMs": 5320,
+  "messages": 2000,
+  "requests": 5000,
+  "failed": 0,
+  "waves": [
+    {
+      "name": "Request OTP",
+      "requests": 1000,
+      "errors": 0,
+      "ms": 6723,
+      "p95": 4977,
+      "max": 5264
+    },
+    {
+      "name": "Verify OTP",
+      "requests": 1000,
+      "errors": 0,
+      "ms": 3932,
+      "p95": 3700,
+      "max": 3713
+    },
+    {
+      "name": "Submit availability",
+      "requests": 1000,
+      "errors": 0,
+      "ms": 4350,
+      "p95": 3749,
+      "max": 3832
+    },
+    {
+      "name": "Read private confirmation and own preferences",
+      "requests": 1000,
+      "errors": 0,
+      "ms": 1561,
+      "p95": 1412,
+      "max": 1422
+    },
+    {
+      "name": "Logout",
+      "requests": 1000,
+      "errors": 0,
+      "ms": 1815,
+      "p95": 1533,
+      "max": 1559
+    }
+  ],
+  "ms": 24766
+}

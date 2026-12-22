@@ -1,0 +1,9 @@
+Team 07 | TF27-007
+Crop quality at collection
+
+A camera station sorts incoming produce by surface quality. Low-confidence batches are held for an operator and recorded on a local tablet.
+
+Demonstration
+Run the quality check with a partly obscured sample.
+
+This is a fictional submission for testing.

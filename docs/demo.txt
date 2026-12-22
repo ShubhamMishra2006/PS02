@@ -1,0 +1,10 @@
+1. α Healthcare — Choose a track to preview the judge workspace.
+2. β FinTech — Choose a track to preview the judge workspace.
+3. γ Agriculture — Choose a track to preview the judge workspace.
+4. δ EdTech — Choose a track to preview the judge workspace.
+5. Choose a role — Use a registered email and a single-use verification code. The local demo shows the code on screen.
+6. Rank time slots — The Team 01 leader chooses preferred times. The list is private and can be revised before the deadline.
+7. Collect availability — The organizer can check who responded and remind only those still missing.
+8. Review a proposal — Review suggestions for teams and their judges. Team 03 needs manual confirmation. A conflicting batch is rejected in full.
+9. See scheduled calls — PRO MAN can open the meeting details. Calendar and emails are simulated in this tour.
+Verified Meeting scheduling. Demo database will be removed.

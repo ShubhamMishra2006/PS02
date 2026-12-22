@@ -1,0 +1,15 @@
+.env*
+!.env.example
+var/
+private/
+*.sqlite*
+*.db*
+*.log
+node_modules/
+*.pem
+*.key
+.DS_Store
+
+ps02-result.json
+client_secret*.json
+google.json

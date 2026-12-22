@@ -1,0 +1,9 @@
+Team 11 | TF27-011
+Accessible lessons for mixed classrooms
+
+A reader pairs each science diagram with step-by-step descriptions and a keyboard-friendly exercise. A short quiz helps the teacher identify missing concepts.
+
+Demonstration
+Navigate a circuit diagram using only the keyboard and answer a question about its connections.
+
+This is a fictional submission for testing.

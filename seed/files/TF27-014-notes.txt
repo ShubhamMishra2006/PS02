@@ -1,0 +1,9 @@
+Team 14 | TF27-014
+Fraud alerts for digital payments
+
+A payment review workspace groups related alerts to reduce repetitive checks. Analysts can see how decision thresholds change false positives on sample transactions.
+
+Demonstration
+Move the review threshold and inspect the resulting alert queue.
+
+This is a fictional submission for testing.
