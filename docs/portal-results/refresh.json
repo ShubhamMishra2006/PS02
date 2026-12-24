@@ -1,0 +1,91 @@
+{
+  "scope": "Four paced badge checks per judge and team account with concurrent admin checks. Synthetic upstream replies.",
+  "users": 9310,
+  "peerLimit": 10000,
+  "participants": 9100,
+  "authors": 2800,
+  "admins": 210,
+  "results": [
+    {
+      "name": "One invitation",
+      "elapsedMs": 13999,
+      "forms": 9100,
+      "adminPolls": 420,
+      "formMs": {
+        "p50": 1,
+        "p95": 2,
+        "p99": 6,
+        "max": 33
+      },
+      "adminMs": {
+        "p50": 1,
+        "p95": 3,
+        "p99": 6,
+        "max": 33
+      }
+    },
+    {
+      "name": "Two invitations, earlier deadline first",
+      "elapsedMs": 13999,
+      "forms": 9100,
+      "adminPolls": 420,
+      "formMs": {
+        "p50": 1,
+        "p95": 118,
+        "p99": 218,
+        "max": 243
+      },
+      "adminMs": {
+        "p50": 1,
+        "p95": 64,
+        "p99": 132,
+        "max": 141
+      }
+    },
+    {
+      "name": "One remaining",
+      "elapsedMs": 13999,
+      "forms": 9100,
+      "adminPolls": 420,
+      "formMs": {
+        "p50": 1,
+        "p95": 12,
+        "p99": 43,
+        "max": 122
+      },
+      "adminMs": {
+        "p50": 1,
+        "p95": 22,
+        "p99": 43,
+        "max": 117
+      }
+    },
+    {
+      "name": "All answered",
+      "elapsedMs": 13999,
+      "forms": 9100,
+      "adminPolls": 420,
+      "formMs": {
+        "p50": 1,
+        "p95": 1,
+        "p99": 4,
+        "max": 23
+      },
+      "adminMs": {
+        "p50": 1,
+        "p95": 2,
+        "p99": 5,
+        "max": 13
+      }
+    }
+  ],
+  "requests": 62304,
+  "expectedRejections": 0,
+  "peakHttp": 1000,
+  "events": 0,
+  "mailCount": 14910,
+  "codes": 9310,
+  "noticeRecipients": 2800,
+  "peakMiB": 537,
+  "unexpectedFailures": 0
+}

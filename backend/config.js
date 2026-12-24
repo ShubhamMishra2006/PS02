@@ -37,6 +37,10 @@ export function settings(env={},mode='auto'){
   if(demo&&!['127.0.0.1','localhost','::1'].includes(host))throw Error('Demo codes are visible. Use loopback only.');
   const origin=local?'http://127.0.0.1:'+port:demo?undefined:env.APP_ORIGIN;
   const admin=demo?'admin@techfiesta.test':address(env.ADMIN_EMAIL);
+  // The demo and three-inbox trial never use the production allowlist.
+  const production=!demo&&!local;
+  const extra=production&&env.ADMIN_EMAILS?.trim()?env.ADMIN_EMAILS.split(',').map(address):[];
+  const admins=new Set([admin,...extra]);
   const judge=local?address(env.JUDGE_EMAIL):'', team=local&&product.schedule?address(env.TEAM_EMAIL):'';
   const provider=demo?'demo':(env.MAIL_PROVIDER||'resend').trim().toLowerCase();
   const from=demo?'':provider==='gmail'?admin:address(env.MAIL_FROM);
@@ -45,6 +49,8 @@ export function settings(env={},mode='auto'){
   const problems=[];
   if(!demo){
     if(!inbox(admin)) problems.push('ADMIN_EMAIL');
+    if(extra.some(v=>!inbox(v))||admins.size!==1+extra.length)
+      problems.push('ADMIN_EMAILS (unique additional inboxes, comma-separated)');
     if(!inbox(from)) problems.push('MAIL_FROM (sender address only)');
     if(!['gmail','resend'].includes(provider)||(!local&&provider!=='resend')) problems.push('MAIL_PROVIDER (use resend for production)');
     if(provider==='resend'&&!env.RESEND_API_KEY?.trim()) problems.push('RESEND_API_KEY');
@@ -67,12 +73,18 @@ export function settings(env={},mode='auto'){
   if(!Number.isSafeInteger(dailyLimit)||dailyLimit<1)throw Error('Use a positive MAIL_DAILY_LIMIT.');
   const mailRate=Number(env.MAIL_REQUESTS_PER_SECOND||8);
   if(!Number.isSafeInteger(mailRate)||mailRate<1||mailRate>1000)throw Error('Use MAIL_REQUESTS_PER_SECOND between 1 and 1000.');
+  const ipLimit=production&&env.AUTH_REQUESTS_PER_MINUTE?Number(env.AUTH_REQUESTS_PER_MINUTE):undefined;
+  if(ipLimit!==undefined&&(!Number.isSafeInteger(ipLimit)||ipLimit<1))
+    throw Error('Use a positive AUTH_REQUESTS_PER_MINUTE.');
+  const mailWorkers=production?Number(env.MAIL_WORKERS||1):1;
+  if(!Number.isSafeInteger(mailWorkers)||mailWorkers<1||mailWorkers>32)
+    throw Error('Use MAIL_WORKERS between 1 and 32.');
   // Changing trial identities must never reuse an old organizer or send to old recipients.
   const trialKey=local?hash(JSON.stringify([admin,judge,team,googleId,provider,env.GOOGLE_CALENDAR_ID,env.APP_SECRET])).slice(0,24):'';
   const database=resolve(root,local?'var/trial-'+trialKey+'.sqlite':demo?'var/demo-v2.sqlite':env.DB_PATH||'var/live.sqlite');
   if(!local&&!demo&&(/^(trial-|demo-v2\.)/.test(database.split(/[\\/]/).at(-1))))throw Error('Choose a separate production database.');
   const sample=demo||local;
-  return {...product,provider,demo,local,host,port,dailyLimit,mailRate,admin,judge,team,origin,googleId,googleSecret,
+  return {...product,provider,demo,local,host,port,dailyLimit,mailRate,mailWorkers,ipLimit,admin,admins,judge,team,origin,googleId,googleSecret,
     secret:demo?token():env.APP_SECRET,calendar:env.GOOGLE_CALENDAR_ID||'primary',
     apiKey:demo?'':env.RESEND_API_KEY?.trim(),from,database,autoSeed:sample,
     seedPath:resolve(root,sample?'seed/records.json':env.SEED_PATH||'private/records.json'),
@@ -90,10 +102,10 @@ export function productionRecords(cfg){
   if(!Array.isArray(data.teams)||!Array.isArray(data.judges)||!Array.isArray(data.assignments)||!Array.isArray(data.problems))
     throw Error('Include judges, teams, assignments and problems in the roster.');
   for(const t of data.teams){t.files??=[];t.abstract??=''}
-  const seen=new Set([cfg.admin]);
+  const seen=new Set(cfg.admins);
   for(const r of [...data.judges,...data.teams.flatMap(t=>t.members)]){
     const email=address(r.email);
-    if(!inbox(email)||seen.has(email))throw Error('Provide unique real inboxes for the admin, judges and members.');
+    if(!inbox(email)||seen.has(email))throw Error('Provide unique real inboxes for all admins, judges and members.');
     seen.add(email);r.email=email;
   }
   for(const t of data.teams){

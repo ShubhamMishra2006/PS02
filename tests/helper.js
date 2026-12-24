@@ -10,7 +10,8 @@ export async function setup(t,overrides={}) {
   const offline=async()=>{throw Error('No external provider access in tests')};
   const cfg={...settings(),mailFetch:offline,googleFetch:offline,database:join(dir,'test.sqlite'),...overrides};
   const {server,store,schedule,scores,mail}=portal(cfg);
-  await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  // Match the application's listen backlog for simultaneous loopback clients.
+  await new Promise(r=>server.listen({port:0,host:'127.0.0.1',backlog:4096},r));
   t.after(async()=>{
     // This fixture is disposable. Close its streams and pooled sockets after all assertions.
     await new Promise(resolve=>{

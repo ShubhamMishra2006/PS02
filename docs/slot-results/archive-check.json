@@ -1,0 +1,65 @@
+{
+  "original": "TechFiesta-PS02-Event.zip",
+  "sha256": "221ad8bef816a5729c61e46a032124ad89ae2f780d0aa23fb75964ef7911d050",
+  "originalFiles": 197,
+  "originalFilesMissing": 0,
+  "unchangedFiles": 183,
+  "modified": {
+    "TechFiesta-PS02/README.md": {
+      "original": "0a6fa0a40e8d0f0a093725507a2e96f3f1d74c4e72b9c3b4fc3ab811ef868b7a",
+      "revision": "2839dbd7dc2575b83f86188adc8990646d750ac049b85a809f2faa4ec927804f"
+    },
+    "TechFiesta-PS02/backend/schedule.js": {
+      "original": "94b386e7fe6816c3f8f8ea67773c8355145418579f30b80175731bd63db2a723",
+      "revision": "563a02b665eeedb5bd6b814205e61cee3283678272e02979145157b70d3f1dba"
+    },
+    "TechFiesta-PS02/docs/API.md": {
+      "original": "a8cb44e974c64fe3e9c68c31801badca5fada375604ac92de1665b950a2ab03f",
+      "revision": "e2c754ea1a0832e57609c9b7eb7cb0fc8b7c0fd92e1039075d7e34856a30f87d"
+    },
+    "TechFiesta-PS02/docs/Acceptance.md": {
+      "original": "7cccbc7834143251efa10ee29e0f593f5b6e9af4a7a56b83b4b5b19e032e7c05",
+      "revision": "ddc2550e5f043bb69baa390b03bafe41568e619bfdeb1cabade28a8b56332c48"
+    },
+    "TechFiesta-PS02/frontend/checks.js": {
+      "original": "3a091f2f6adfe85075dbeb2169b84fe2d46d77f5c607bea0587aa5c804f7937b",
+      "revision": "3a56c19cc6607c6afa028ef3c0f9dd1e601f026b128d6e41bc20f60bff74d026"
+    },
+    "TechFiesta-PS02/frontend/schedule.js": {
+      "original": "dee5ad5a5ab865a3ed1dbe70de3e8bc7a4009c757fc9899d0fa47096607047c3",
+      "revision": "abab179bebd29606f2aeec91da2393b8a823f2f984873bd5180c1cb61d076c7a"
+    },
+    "TechFiesta-PS02/frontend/style.css": {
+      "original": "d2aae060d70400a266a2afde571e25b3d795bc1ce7bb8f9deb7aea85ff1b5a54",
+      "revision": "af330008d8a12e7c2f476e3681cfcdc7f6289310908a8b2984973b5561b12509"
+    },
+    "TechFiesta-PS02/frontend/workspace.js": {
+      "original": "420250db65836e3e14db77815ed4684828c9ff672fe4bdcde282e70bca7f0204",
+      "revision": "358305910da592b5698b225a6e102de146d1bf277d80104fd693b78d30557c58"
+    },
+    "TechFiesta-PS02/tests/event-fixture.js": {
+      "original": "79ab6b089f94c38d3fa2a45c7fb7cd350d45978594d9b5fd9dd38cccff1cfcb4",
+      "revision": "6a6c5c57a3c721a16f67c11354861b505fea31e14856601c2aca2871b8f59680"
+    },
+    "TechFiesta-PS02/tests/event-load.js": {
+      "original": "4a759ecbba1c71bc4b6d644b5ee17e9f43f0799bc279a67a452f4184ef1ac7e8",
+      "revision": "91c88f113d8cb312d83a1721ec79e7fc47fc7bde94395bb760cc2ad80028028d"
+    },
+    "TechFiesta-PS02/tests/event-login.js": {
+      "original": "bf7c5ec89e63112816bcacae50a82d91a5f486b638ab1b40ea06cd7d5ec919a8",
+      "revision": "6caa6ebf37a46bf1d08d29e68907a0afb7c1ad3d53fcef5dff5b62aba8e9e5dd"
+    },
+    "TechFiesta-PS02/tests/schedule.test.js": {
+      "original": "13e3071e9bdd5dd11b34001f3adf2486f64aabd6dd38ff9ef72027fad748059f",
+      "revision": "d674940aaf401e94f7ae5558dd9df969a2e313619f5f2daced00c214fe7b3cbc"
+    },
+    "TechFiesta-PS02/tests/sustain.js": {
+      "original": "bbb6ca6061a240e1ecc9ca762a84ee600a90cb1818e96b1fb5fc4ad00f9a6258",
+      "revision": "688a6b7a37a3e925b9ab12d999c165781e6106739905c21f3824d13e395496e5"
+    },
+    "TechFiesta-PS02/tools/demo.js": {
+      "original": "650cdcf30a44e1ba988e2ea7e84d369c24eb9df59f8e87b52b7f24ecc3c380fe",
+      "revision": "b141075a9d1a006380b28ff0919937b218212d8404078f73c30cde4f01bc61b1"
+    }
+  }
+}

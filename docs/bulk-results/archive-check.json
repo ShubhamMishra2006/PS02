@@ -1,0 +1,58 @@
+{
+  "source": "TechFiesta-PS02-Portal-Update.zip",
+  "sha256": "75f3959364db051a69c37569c0eee722417ba94308a2b44b7d6a0af65af46aab",
+  "originalFiles": 226,
+  "originalFilesMissing": 0,
+  "identical": 218,
+  "modified": {
+    "TechFiesta-PS02/README.md": {
+      "old": "da02fdd347eaf4b80c761fdee896d367c554afc6963265d96ef5470740e637e9",
+      "new": "384c2d2dfaf0d66f7f4b0949cce2983e5d7c6f5da83a18ddef4e707e5ab83e49"
+    },
+    "TechFiesta-PS02/backend/calendar.js": {
+      "old": "fd99fd9b1cd39228b3d9526ea2aceafc0e8ae71ebfbc8d1899e7299a4a06a6e0",
+      "new": "212cba51806a40f2c283579dcbaa19c29547488a4bc013bac282b61f2658f336"
+    },
+    "TechFiesta-PS02/backend/schedule.js": {
+      "old": "c83031a35052568938d95600c1ef7584c94403e5c741520f5bdd6f02ae8f0bf0",
+      "new": "b22b8607dee13e7f08cf4112339617b315d21b8441004cb06fcea03bf7343da0"
+    },
+    "TechFiesta-PS02/docs/API.md": {
+      "old": "d1722a98156d530cee0e8c8d990114de0ea3a6d576157882ff574077a5a765eb",
+      "new": "e5bb598dd209c727c888b9e9b7dff6f4cda1a6838675f9e1d15585e39330727a"
+    },
+    "TechFiesta-PS02/frontend/schedule.js": {
+      "old": "f55715cd9e01e441ea856bb0ab14817f75f1496506a95fa1bdea2b5402ed096a",
+      "new": "9ba7fee5382af3c7d60122c68a4ba5584938d3baae110130766da7825b13c143"
+    },
+    "TechFiesta-PS02/frontend/style.css": {
+      "old": "9f8a2030f84aa48b8a434a5467a727811f3ce795b61527e375b7001965e5ea28",
+      "new": "9aa3f4b0de37588c1827b82302f78f61211ff4b644ba2cba531d6db50f4a4889"
+    },
+    "TechFiesta-PS02/tests/event-fixture.js": {
+      "old": "6a6c5c57a3c721a16f67c11354861b505fea31e14856601c2aca2871b8f59680",
+      "new": "02d47fa2b6e62a2aa6dc1b93d6ce38607807947a61402b5e3cf8521e21478324"
+    },
+    "TechFiesta-PS02/tests/portal-load.js": {
+      "old": "fea2ad62684d580e4702674cbcdb70d1c1ba28858d4ae32252f6301c82582053",
+      "new": "41d4cf219d027366e395ee7f6748785400733defc211e0882b262e775022e95b"
+    }
+  },
+  "additional": [
+    "TechFiesta-PS02/backend/bulk.js",
+    "TechFiesta-PS02/docs/BULK.md",
+    "TechFiesta-PS02/docs/bulk-results/README.md",
+    "TechFiesta-PS02/docs/bulk-results/archive-check.json",
+    "TechFiesta-PS02/docs/bulk-results/burst.json",
+    "TechFiesta-PS02/docs/bulk-results/final-burst.json",
+    "TechFiesta-PS02/docs/bulk-results/final-ui.log",
+    "TechFiesta-PS02/docs/bulk-results/portal-browser.log",
+    "TechFiesta-PS02/docs/bulk-results/regression.log",
+    "TechFiesta-PS02/docs/bulk-results/stagger.json",
+    "TechFiesta-PS02/docs/bulk-results/suite.txt",
+    "TechFiesta-PS02/docs/bulk-results/upgrade.log",
+    "TechFiesta-PS02/frontend/bulk.js",
+    "TechFiesta-PS02/migrations/012_bulk_calendar.sql",
+    "TechFiesta-PS02/tests/bulk.test.js"
+  ]
+}

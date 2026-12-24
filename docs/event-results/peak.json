@@ -1,0 +1,97 @@
+{
+  "profile": "peak",
+  "mode": "fast",
+  "scope": "Loopback HTTP, disposable SQLite, mock mail and Calendar",
+  "runtime": "v24.24.0",
+  "platform": "linux",
+  "admins": 100,
+  "judges": 1180,
+  "participants": 4720,
+  "users": 6000,
+  "socketLimit": 6000,
+  "importMs": 91,
+  "bookings": 1180,
+  "batches": 12,
+  "bookingMs": 4636,
+  "bookingAdmins": 12,
+  "invitations": 2360,
+  "confirmations": 5900,
+  "quota": 14260,
+  "mailRate": null,
+  "requests": 36034,
+  "expectedRejections": 4,
+  "peakHttp": 6000,
+  "events": 1180,
+  "mailCount": 14260,
+  "codes": 6000,
+  "noticeRecipients": 5900,
+  "peakMiB": 684,
+  "failed": 0,
+  "elapsedMs": 42346,
+  "integrity": "ok",
+  "waves": [
+    {
+      "name": "Request OTP",
+      "count": 6000,
+      "wallMs": 16055,
+      "p50": 4455,
+      "p95": 15382,
+      "p99": 15550,
+      "max": 15608
+    },
+    {
+      "name": "Verify OTP",
+      "count": 6000,
+      "wallMs": 2985,
+      "p50": 2689,
+      "p95": 2732,
+      "p99": 2737,
+      "max": 2738
+    },
+    {
+      "name": "Session identity",
+      "count": 6000,
+      "wallMs": 2286,
+      "p50": 2010,
+      "p95": 2061,
+      "p99": 2062,
+      "max": 2062
+    },
+    {
+      "name": "Duplicate invite check",
+      "count": 3,
+      "wallMs": 2150,
+      "p50": 2150,
+      "p95": 2150,
+      "p99": 2150,
+      "max": 2150
+    },
+    {
+      "name": "Respond or read",
+      "count": 6000,
+      "wallMs": 4790,
+      "p50": 4374,
+      "p95": 4415,
+      "p99": 4417,
+      "max": 4417
+    },
+    {
+      "name": "Calendar visibility",
+      "count": 6000,
+      "wallMs": 6688,
+      "p50": 5587,
+      "p95": 6090,
+      "p99": 6122,
+      "max": 6686
+    },
+    {
+      "name": "Logout",
+      "count": 6000,
+      "wallMs": 1168,
+      "p50": 965,
+      "p95": 983,
+      "p99": 989,
+      "max": 991
+    }
+  ]
+}

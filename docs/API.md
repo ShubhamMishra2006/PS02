@@ -11,12 +11,21 @@ Use the same origin as the web app. Send JSON objects on POST with Content-Type 
 | POST | /api/logout | Send an empty object to revoke the session |
 | GET | /api/judge/teams, /api/judge/teams/1 | Current assignments or a scoped team profile |
 | GET | /api/judge/files/1, /api/judge/events | Protected attachment or live refresh signal |
-| GET | /api/schedule/overview?window=1 | Current windows, own responses, scoped bookings and role-specific data |
+| GET | /api/schedule/overview?window=1 | Current windows, own responses, scoped bookings and role-specific data including pendingForms for judges and teams |
+| GET | /api/schedule/pending-forms | Judge or team session. Returns its open, invited and unanswered form IDs sorted by deadline, then ID. Team members receive the same list as their leader without any submitted answers. |
 | POST | /api/schedule/window | Name, round, first and last date, daily start and end, minutes, buffer, deadline and reminder |
-| POST | /api/schedule/respond | Send window, notes and an ordered slots array with id and preferred boolean |
+| POST | /api/schedule/respond | Send window, notes and ordered slots with id and preferred=false. Supply the approved request ID as approval for a revision |
 | POST | /api/schedule/invite | Send window and action invite or remind |
+| POST | /api/schedule/request-update | Judge or team leader requests one edit for their submitted window |
+| GET | /api/schedule/requests | Admin inbox with request history, role, window and status |
+| GET | /api/schedule/request-count | Admin pending counters by role for open forms |
+| GET | /api/schedule/response?window=1&kind=team&id=1 | Admin reads submitted slots and notes by judge or team ID |
+| POST | /api/schedule/decide | Admin sends request id and state Approved or Rejected |
+| POST | /api/schedule/restore-team | Admin restores a pre-booking absence with window and team |
 | GET | /api/schedule/plan?window=1&edit=0 | Per-team valid choices, suggestions, blockers and review stamps. Supply meeting ID for edit |
-| POST | /api/schedule/book | Send window, edit, confirm true, rows of team, slot, stamp and manual boolean |
+| POST | /api/schedule/book | Send window, edit, confirm true, rows of team, slot, stamp and manual boolean. A planning absence uses team, stamp and absent=true without a slot |
+| POST | /api/schedule/bulk-preview | Admin only. Send items with id and revision, plus action move with unit and value, or action cancel with reason. Returns rows, conflicts, manual, notices, reason and stamp |
+| POST | /api/schedule/bulk-apply | Same admin session and request, plus stamp, confirm true and manual true if flagged. Rechecks the complete selection in one transaction. Returns count and notices. See [bulk controls](BULK.md) |
 | POST | /api/schedule/change | Send meeting id, revision and action cancel, check, restore, retry, Completed or Team absent |
 | GET | /api/schedule/log | Recent audit and email jobs. Supply before for earlier jobs |
 | POST | /api/schedule/retry | Retry a failed mail job with its id |

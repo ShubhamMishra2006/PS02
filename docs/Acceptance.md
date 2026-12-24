@@ -1,3 +1,5 @@
+> Historical baseline for the original release. For the current submission rules, tests and evidence see [Slot updates](SLOT-UPDATES.md).
+
 # PS02 · Verification record · 22 December 2026
 
 **Local result** — 46 automated tests passed on Linux with Node 24.24.0. The demo walkthrough and launcher smoke check passed. The three login role tabs and the absence of the login pause button were checked in the browser. The session, form and scheduling flows were exercised by automated tests. Google authorization, Calendar responses, Gmail and Resend were simulated. A real event is a required acceptance check on pages 1, 4 and 7. It is still pending on the organizer’s laptop.

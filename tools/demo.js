@@ -24,8 +24,10 @@ try{
   await capture('','Choose a role','Use a registered email and a single-use verification code. The local demo shows the code on screen.','login',[]);
   if(product.schedule){
     const team=await teamLogin(call);
-    await capture(team,'Rank time slots','The Team 01 leader chooses preferred times. The list is private and can be revised before the deadline.','availability',['schedule/overview']);
-    await call('schedule/respond',{window:1,slots:[{id:1,preferred:false},{id:2,preferred:false}],notes:'Ready to present.'},team);
+    await capture(team,'Rank time slots','The Team 01 leader chooses preferred times. The list is private and can be revised once per approval before the deadline.','availability',['schedule/overview']);
+    const approval=(await call('schedule/request-update',{window:1},team)).data.id;
+    await call('schedule/decide',{id:approval,state:'Approved'},a);
+    await call('schedule/respond',{window:1,approval,slots:[{id:1,preferred:false},{id:2,preferred:false}],notes:'Ready to present.'},team);
     await call('schedule/invite',{window:1,action:'remind'},a);
     await capture(a,'Collect availability','The organizer can check who responded and remind only those still missing.','availability',['schedule/overview']);
     const p=await capture(a,'Review a proposal','Review suggestions for teams and their judges. Team 03 needs manual confirmation. A conflicting batch is rejected in full.','plan',['schedule/overview','schedule/plan?window=1&edit=0']);

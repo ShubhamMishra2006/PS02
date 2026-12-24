@@ -124,6 +124,8 @@ export function calendarClient({sql},cfg){
     const conf=v.conferenceData,code=conf?.createRequest?.status?.statusCode;
     if(code==='failure')return {state:'Failed',error:'Google could not create a conference.',retryConference:true};
     const link=conf?.entryPoints?.find(e=>e.entryPointType==='video')?.uri||v.hangoutLink;
+    if(!link&&code!=='pending'&&m.status==='Pending sync'&&m.meet_url)
+      return {state:'Discrepancy',error:'The original Meet link is missing. Check the organizer calendar before retrying.'};
     if(!link&&code!=='pending'&&m.status==='Scheduled'&&m.operation==='check')
       return {state:'Discrepancy',error:'Google Meet was removed. Review the event or restore it with a new conference.',retryConference:true};
     if(code==='pending'||!link)return {state:'Pending',link:null};

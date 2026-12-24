@@ -28,6 +28,12 @@ test('Private form updates preserve ranking and notes. Only the leader may submi
   const {get,post,judge,call,sql}=await env(t),leader=await teamLogin(call),member=await teamLogin(call,1,2);
   const b={window:1,notes:'Accessible room',slots:[{id:3,preferred:false},{id:1,preferred:false}]};
   await post('respond',b,member,403);
+  const grant=async u=>{
+    const {id}=await post('request-update',{window:1},u);
+    await post('decide',{id,state:'Approved'});
+    return id;
+  };
+  b.approval=await grant(leader);
   await post('respond',{...b,slots:[]},leader,400);
   await post('respond',{...b,slots:[b.slots[0],b.slots[0]]},leader,400);
   await post('respond',{...b,slots:[{id:99,preferred:true}]},leader,400);
@@ -37,7 +43,8 @@ test('Private form updates preserve ranking and notes. Only the leader may submi
   assert(!own.people&&!own.google&&!own.attendees);
   assert(!(await get('overview',member)).mine);assert(!JSON.stringify(await get('overview',judge)).includes(b.notes));
   b.slots.reverse();b.slots[0].preferred=true;
-  await post('respond',b,judge);assert.equal((await get('overview',judge)).mine.slots[0].preferred,1);
+  b.approval=await grant(judge);
+  await post('respond',b,judge);assert.equal((await get('overview',judge)).mine.slots[0].preferred,0);
   sql('UPDATE schedule_windows SET deadline=0').run();await post('respond',b,leader,409);
 });
 test('Invites are personalized and idempotent. Only nonrespondents get a daily reminder',async t=>{
@@ -63,7 +70,9 @@ test('Bulk review rejects conflicts atomically, including simultaneous judges an
   const {plan,booking,post,admin,sql,judge}=await env(t);
   const p=await plan(),b=booking(p.slice(0,2));b.rows[0].slot=2;b.rows[1].slot=2;
   await post('book',b,admin,409);assert.equal(sql('SELECT count(*) n FROM meetings').get().n,0);
-  await post('respond',{window:1,notes:'Updated',slots:[{id:1,preferred:true}]},judge);
+  const {id}=await post('request-update',{window:1},judge);
+  await post('decide',{id,state:'Approved'});
+  await post('respond',{window:1,approval:id,notes:'Updated',slots:[{id:1,preferred:true}]},judge);
   await post('book',booking([p[0]]),admin,409);
 });
 test('Two admin sessions racing for a judge or the same team cannot double-book',async t=>{

@@ -1,6 +1,24 @@
 # TechFiesta ’27 · PS02 · Meeting scheduling
 
-Standalone Node.js 24 project for Admin, Judge and Team. Open **docs/Runbook.pdf** first. The original seven-page specification is in **docs/Requirements.pdf**. This release keeps the approved animation, role pages and domain artwork. Only the login motion button was removed. The OS reduced-motion setting still works.
+Standalone Node.js 24 project for Admin, Judge and Team. Start with [the slot update guide](docs/SLOT-UPDATES.md). The earlier runbook illustrates the original screens. The original seven-page specification is in **docs/Requirements.pdf**. This release keeps the approved animation, role pages and domain artwork. The portal footers have no motion toggle. Your operating system’s reduced-motion setting still works.
+
+For multiple admins and large email volumes, start with [the event setup and capacity tests](docs/CAPACITY.md). Use `node tools/setup.js event` in a fresh production copy.
+
+## Move or cancel several bookings
+
+In **Admin → Calendar**, select upcoming bookings or **Select all** in the current view. Choose **Reschedule** or **Cancel bookings**, review the preview and confirm. To see the controls in a fresh demo, confirm at least one suggested booking under **Schedule** first.
+
+Read [Bulk calendar actions](docs/BULK.md) for upgrade steps, conflict checks, Calendar retries and load results. The [latest test records](docs/bulk-results/) use synthetic users and simulated providers.
+
+## Check the new form alerts
+
+The admin tabs sit below the logo, account and sign-out controls. In the demo, **Live checks** stays hidden as before. In the Google trial or event, it appears beside **Slot update requests**.
+
+1. As admin, open **Responses → + Preference form** and create a new form. Click **Send forms → Queue emails**. Creating a form on its own does not raise an alert.
+2. Use separate browser profiles for the judge and team accounts. A number appears on **Slot booking** or **Preferred slot** and on the matching calendar button. Open pages refresh the number about every 12 to 16 seconds. Click the number to open the form due first.
+3. Select slots, preview and submit. A team member can see the count but only the leader can submit for the team. The count falls for everyone on that team after the leader submits. A reminder for the same form adds no extra count. Closed forms and submitted forms do not count. Admin approval for a revision is still handled separately.
+
+The badge means the invitation or reminder was queued for the portal. Check **Mail & activity** separately for delivery status. The earlier form alert test records are under [docs/portal-results](docs/portal-results/). The slot-results folder holds the earlier release measurements.
 
 ## First launch in Windows VS Code
 
@@ -24,8 +42,8 @@ Pick a role. Click **Use demo email**, **Send verification code**, **Use code**,
 | Role | What to try |
 | --- | --- |
 | Admin | Open Responses. Check missing responses, queue invitations and reminders. Review the suggested schedule, select a valid alternative and confirm the chosen rows. Inspect Calendar and Mail & activity. |
-| Judge | Mark available and preferred slots. Save, reopen and revise before the deadline. Open the meeting, team and supporting files. Mark completed or absent in the demo. |
-| Team | Use the leader sample, rank slots and save a note. A team member can read their own calendar and cannot submit the form. |
+| Judge | Open Slot booking, select available times, preview and submit. Request approval to revise. Open the meeting, team and supporting files. Mark completed or absent in the demo. |
+| Team | Open Preferred slot as the leader. Select times in priority order, preview and submit with an optional note. A team member can read their own calendar and cannot submit the form. |
 
 A fresh demo has 10 judges including one inactive judge, 15 teams, 24 invitation recipients and 12 future slots. Team 02 uses a panel. Team 03 needs manual confirmation. Team 07 illustrates conflicting choices. Some teams lack assignments. Demo edits persist. To refresh expired sample dates, stop the demo and move only `var/demo-v2.sqlite` and any matching `-wal` and `-shm` files to a backup folder. Restart the demo.
 

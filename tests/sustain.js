@@ -71,7 +71,11 @@ const actions=[
 ];
 if(product.schedule)actions.push(
   ['Calendar',async u=>{const a=await go(u,'schedule/overview');assert(a.mine&&!a.people);assert.deepEqual(a.meetings.map(m=>m.team_id),[1000+u.id])}],
-  ['Preference save',async u=>assert.equal((await go(u,'schedule/respond',{window:1,slots:[{id:1,preferred:true}],notes:''})).participant,100+u.id)]);
+  ['Submit or read saved response',async u=>{
+    if(u.submitted)return assert.equal((await go(u,'schedule/overview')).mine.slots[0].id,1);
+    assert.equal((await go(u,'schedule/respond',{window:1,slots:[{id:1,preferred:false}],notes:''})).participant,100+u.id);
+    u.submitted=true;
+  }]);
 if(product.scores)actions.push(
   ['Scores',async u=>assert.equal((await go(u,'scores/list?round=Online')).rows.length,3)],
   ['Draft save',async u=>{

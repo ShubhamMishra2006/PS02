@@ -1,0 +1,35 @@
+{
+  "profile": "peak",
+  "mode": "paced OTP only, simulated provider",
+  "admins": 100,
+  "judges": 1180,
+  "participants": 4720,
+  "users": 6000,
+  "rate": 40,
+  "providerDelayMs": 80,
+  "pending": 5920,
+  "statusPolls": 103853,
+  "verifiedIdentities": 6000,
+  "failedUsers": 0,
+  "elapsedMs": 164078,
+  "fromLaunchToAckMs": {
+    "p50": 79139,
+    "p95": 151292,
+    "p99": 158086,
+    "max": 159629
+  },
+  "fromLaunchToIdentityMs": {
+    "p50": 81313,
+    "p95": 153347,
+    "p99": 160186,
+    "max": 163440
+  },
+  "requests": 121853,
+  "expectedRejections": 0,
+  "peakHttp": 1500,
+  "events": 0,
+  "mailCount": 6000,
+  "codes": 6000,
+  "noticeRecipients": 0,
+  "peakMiB": 392
+}

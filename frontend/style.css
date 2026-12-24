@@ -378,8 +378,6 @@ header,footer{background:none;border:0}
 .appnav a{color:#dadadf;font-size:.91rem;line-height:1.3;font-weight:700;gap:8px;position:relative;top:0;border:0}
 .appnav a.current,.appnav a:hover{color:#f3d287}
 .appnav a.current:after{content:"";height:2px;position:absolute;inset:auto 0 0;background:var(--gold);box-shadow:0 -5px 19px #e2b85a3a}
-.top.many{gap:2.2vw}
-@media(max-width:1320px){.many .wordmark{display:none}}
 /* The circle replaces the vertical pennant. The large statue is a decorative background. */
 .trackHero{position:relative;overflow:hidden;--height:clamp(204px,16vw,275px)}
 .trackFrame{position:relative;height:var(--height);display:flex;align-items:center}
@@ -483,8 +481,6 @@ footer .wrap{min-height:58px}
 }
 @media(max-width:1040px){
  .brand .wordmark{display:none}
- .top.many{grid-template-columns:1fr auto;gap:0;min-height:0}
- .many .appnav{grid-row:2;grid-column:1/-1}.many .account{height:68px}
 }
 @media(max-width:880px){
  .top{grid-template-columns:1fr auto;gap:0;min-height:0}
@@ -590,17 +586,127 @@ footer .wrap{min-height:58px}
     bottom:0;height:8px;background-size:100% 15px,100% 15px,100% 15px,100% 1px;
     background-position:top,top,top,bottom;background-repeat:no-repeat;
   }
-  body[data-rim-paused] .workspace :is(.panel,.calendarHero,.callout,.empty)::before,
-  body[data-rim-paused] .workspace :is(.panel,.calendarHero,.callout,.empty)::after{
-    animation-play-state:paused;
-  }
 }
 @media (prefers-reduced-motion:reduce){
   .workspace :is(.panel,.calendarHero,.callout,.empty)::before,
   .workspace :is(.panel,.calendarHero,.callout,.empty)::after{animation:none;opacity:.16}
 }
 
-footer .wrap{flex-wrap:wrap;gap:12px}footer #motion{color:#c8c8d0;font-size:13px}
+footer .wrap{flex-wrap:wrap;gap:12px}
 .verify>article{border-top:1px solid #e2b85a44;padding:20px 0}.verify code{word-break:break-all;color:var(--gold)}
 .verify article p {margin-block:12px}.verify>p{margin-bottom:18px}.verify h2{display:flex;align-items:center;gap:9px}
-@media(max-width:1250px){.many.top{grid-template-columns:1fr auto;gap:12px;padding-top:14px}.many .appnav{grid-area:2/1/3/-1;justify-content:start;overflow-x:auto;max-width:100%}}
+
+/* Slot management and the administrator's integration checks. */
+#requestBadge:not([hidden]),.formBadge:not([hidden]){
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ min-width:21px;height:21px;padding:0 6px;border-radius:20px;
+ font:700 .76rem DM,system-ui;color:#15101a;background:#f1c878;
+}
+.gold .formBadge:not([hidden]){color:#ffdf95;background:#171727}
+.top.many{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(74px,auto) auto;gap:0 12px}
+.many .brand{justify-self:start}
+.many .account{grid-area:1/2}
+.many .appnav{
+ grid-area:2/1/3/-1;justify-content:center;flex-wrap:wrap;align-items:stretch;
+ border-top:1px solid #d7b7762e;gap:0 clamp(18px,3.4vw,56px);overflow:visible
+}
+.many .appnav a{min-height:50px;gap:8px;font-size:.92rem}
+@media(max-width:1080px){
+ .many .appnav{justify-content:space-between;column-gap:12px}
+ .many .appnav a{font-size:.86rem;gap:6px}
+ .top.many{grid-template-rows:minmax(68px,auto) auto}
+}
+.many .brand .wordmark{display:block}
+@media(max-width:935px){
+ .many .appnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+ .many .appnav a{justify-self:start;min-height:42px;white-space:normal;line-height:1.2}
+}
+@media(max-width:680px){
+ .top.many{grid-template-rows:minmax(62px,auto) auto;column-gap:6px}
+ .many .appnav{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:8px}
+ .many .appnav a{gap:5px;font-size:.81rem;min-height:40px}
+ .many .brand{gap:12px}
+ .many .crest{width:clamp(74px,24vw,115px)}
+ .many .brand .wordmark{width:clamp(77px,25vw,126px)}
+ .many .wordmark:before{left:-6px}
+ .top.many .account b{max-width:min(26vw,124px)}
+}
+@media(min-width:375px) and (max-width:420px){
+ .top.many .account b{font-size:.78rem}
+}
+@media(max-width:374px){
+ .top.many .account>div{display:none}
+ .many .appnav a{font-size:.77rem}
+}
+button.received{min-height:30px;text-decoration:underline;text-underline-offset:3px}
+.received{cursor:pointer}
+.received:is(:focus-visible,:hover){border-color:var(--gold);color:var(--cream)}
+.choiceLine{display:flex;align-items:center;gap:13px;padding-block:12px;border-bottom:1px solid #e2b85a29}
+.choiceLine .num{display:grid;place-items:center;min-width:29px;height:29px;padding-inline:5px;font-size:.9rem;font-weight:700;color:#ecc679;border:1px solid #e2b85a54;border-radius:9px;background:#e2b85a0c}
+.choiceList{max-height:38vh;overflow:auto;overscroll-behavior:contain}
+.choiceLine small{margin-top:3px}
+.slotNote{margin-top:16px;overflow-wrap:anywhere;white-space:pre-wrap}
+.workspace .section .grantNotice{color:var(--gold)}
+#requestTabs button{padding-inline:13px}
+.checksDesk .heading p{margin:15px 0 0;color:#bcc2d0}
+.checkGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:22px;align-items:stretch}
+.service{display:flex;flex-direction:column;min-width:0}
+.workspace .service h2{margin:24px 0 4px;line-height:1.25}
+.service .symbol{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;border:1px solid #e2b85a54}
+.serviceNote{margin:auto 0 22px;background:#060b1985;border:1px solid #dcb46535;border-radius:13px;padding:15px 18px;font-size:.93rem;overflow-wrap:anywhere}
+.serviceNote b{display:block;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:#b9bfcd;margin-bottom:5px}
+.serviceNote small{font-size:.95rem;color:var(--cream)}
+.serviceNote code{color:#f1cf87;font-size:.82rem}
+.service [role=status]:not(:empty){margin-top:16px;color:#f1cf87;overflow-wrap:anywhere}
+.checkActions{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.checkGrid{grid-template-columns:1fr;gap:16px}}
+
+/* Calendar batch controls are only mounted for the administrator. */
+.bulkBar{border:1px solid var(--rim);background:#101729ca;border-radius:14px;padding:12px 20px;margin-block:0 15px}
+.bulkBar label{font-size:.92rem;font-weight:700;cursor:pointer}
+.bulkBar button{min-height:37px;font-size:.86rem}
+.bulkBar small{border-left:1px solid #d9bf8040;padding-left:14px}
+.workspace .bulkBar .bulkDestructive{color:#ffc1b4;border-color:#c47f716e!important}
+.workspace .bulkBar .bulkDestructive:hover:enabled{background:#712c2d60}
+.workspace .srow:has([data-bulk-id])>div:first-child{display:grid;grid-template-columns:18px auto;align-items:center;column-gap:12px}
+.srow [data-bulk-id]{grid-row:1/3}
+.srow.bulkSelected{background:#e9bf5710;box-shadow:inset 3px 0 #e9bf57}
+.weekBooking{position:relative}
+.weekBooking input{position:absolute;top:10px;right:7px}
+.weekBooking input+button{padding-right:30px}
+.weekBooking.bulkSelected button{background:#6f5b333d;box-shadow:inset 0 0 0 1px #e1bc716e}
+.bulkInputs{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+#bulkSetup{gap:16px}
+#bulkSetup .select{width:100%}
+#dateFields small{margin-top:7px}
+.bulkList{max-height:42dvh;overflow:auto;border:1px solid #3c4256;border-radius:13px;margin:15px 0;overscroll-behavior:contain}
+.bulkLine{display:grid;grid-template-columns:1fr 1.14fr 1.14fr;gap:7px 18px;padding:14px 17px;align-items:center;font-size:.9rem}
+.bulkLine+.bulkLine{border-top:1px solid #2b3248}
+.bulkLine small{margin-top:3px}
+.bulkHead{position:sticky;top:0;font-size:.77rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:#f3dba8;background:#171d32}
+.bulkNew{color:#f1d48c;font-weight:700}
+.bulkAlert,.bulkIssue,.bulkRed{color:#ffc6bd}
+.bulkAlert{padding:12px 15px;background:#702e323b;border-radius:10px}
+.bulkIssue,.bulkManual{grid-column:1/-1;font-size:.87rem}
+.bulkAttest,.bulkManual{color:#eed09a}
+.bulkAttest{margin-bottom:13px;font-size:.93rem;cursor:pointer}
+.bulkLine .mobileLabel{display:none}
+@media(max-width:760px){
+ .bulkBar{padding:12px 14px;gap:10px}
+ .bulkBar .flex{gap:8px}
+ .bulkBar small{border:0;padding:0}
+ .bulkBar .flex:last-child{width:100%}
+ .bulkBar button{font-size:.8rem;padding:0 10px;flex:1 1 auto}
+ .bulkLine{display:block;font-size:.86rem;padding:12px}
+ .bulkHead{display:none}
+ .bulkLine .mobileLabel{display:block;margin:9px 0 1px;color:#aaaec4;font-size:.76rem}
+ .bulkIssue,.bulkManual{margin-top:8px}
+ .bulkReview .end{justify-content:flex-end}
+ .bulkReview .end button{font-size:.84rem}
+ .bulkList{max-height:37dvh}
+ .workspace .srow:has([data-bulk-id])>div:first-child{column-gap:7px}
+}
+@media(max-width:480px){
+ .bulkInputs{grid-template-columns:1fr}
+ .bulkReview .end button{width:100%}
+}

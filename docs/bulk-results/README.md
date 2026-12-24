@@ -1,0 +1,10 @@
+# Local verification · 24 December 2026
+
+- **final-burst.json** records the final 3,010 in-flight request run after additional checks for lost or failed conferences. **burst.json** is the earlier successful run. **stagger.json** records the run with 1,000 requests in flight and two login groups under the event preset’s per-peer limit. These are separate workloads with fresh databases. The same 9,310 account profiles were used each time.
+- **suite.txt** records the automated tests, including a deliberate mid-transaction failure, racing administrators, stale previews, shifted dates, blocked holds and provider recovery. The mail service limit and OTP failure lines are intentional tests.
+- **final-ui.log** covers the new controls in Chromium against the local server with generated data. The preview was checked at 320, 390, 744, 960 and 1,440 CSS pixels. **regression.log** and **portal-browser.log** cover existing features on all three portals with simulated providers.
+- **upgrade.log** covers the previous release database after migration 012 and a second startup. **archive-check.json** records the original ZIP checksum, changed files and additions.
+
+The first development run checked the simulated Google event count as soon as cancellation emails finished. Only 80 of the 2,100 calendar deletions had completed at that point. The final test waits for the two independent workers, checks every event ID and reads the private calendars of all 9,100 participants after each change. The first browser selection test picked a different 10 am team and correctly hit a conflict. It now selects the intended two adjacent bookings by ID.
+
+In each JSON file, peakHttp counts requests in flight on the local test client. Wave latency is measured from submitting a task until completion and includes local client queue time. The sample does not establish a production ceiling. previewMs and commitMs measure the preview and confirmation HTTP requests. syncedMs spans both requests through the simulated calendar and email checks, before the participant readback. Timings are in milliseconds. See [BULK.md](../BULK.md) for settings and reproduction.

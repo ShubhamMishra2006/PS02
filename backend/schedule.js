@@ -1,3 +1,4 @@
+import {makeBulk} from './bulk.js';
 import {ensure,send,token,hash} from './common.js';
 import {calendarClient} from './calendar.js';
 const minute=60000,day=86400000,offset=330*minute;
@@ -19,7 +20,7 @@ export function makeSchedule(store,cfg,mail) {
     const w=Number.isSafeInteger(id)&&sql('SELECT * FROM schedule_windows WHERE id=?').get(id);
     ensure(w,404,'Window not found.');return w;
   };
-  const slots=w=>sql('SELECT * FROM slots WHERE window_id=? ORDER BY start_at').all(w.id);
+  const slots=w=>sql('SELECT id,window_id,start_at,end_at FROM slots WHERE window_id=? AND private_move=0 ORDER BY start_at').all(w.id);
   const people=()=>sql(`SELECT 'judge' kind,j.id,j.name,j.email,j.domain FROM judges j WHERE j.active=1
     UNION ALL SELECT 'team',t.id,t.name,m.email,t.domain FROM profiles t JOIN team_members m ON m.team_id=t.id WHERE m.role='Team lead'`).all();
   const response=(w,kind,id)=>sql('SELECT * FROM form_responses WHERE window_id=? AND kind=? AND participant=?').get(w.id,kind,id);
@@ -49,8 +50,65 @@ export function makeSchedule(store,cfg,mail) {
       ON CONFLICT(window_id,kind,participant) DO UPDATE SET notes=excluded.notes,submitted_at=excluded.submitted_at RETURNING *`)
       .get(w.id,kind,id,b.notes.trim(),Date.now());
     sql('DELETE FROM preferences WHERE response_id=?').run(r.id);
-    b.slots.forEach((s,i)=>sql('INSERT INTO preferences VALUES(?,?,?,?)').run(r.id,s.id,i+1,kind==='judge'?+s.preferred:0));
+    b.slots.forEach((s,i)=>sql('INSERT INTO preferences VALUES(?,?,?,?)').run(r.id,s.id,i+1,0));
     return r;
+  }
+  const latest=r=>r&&sql('SELECT id,state FROM slot_requests WHERE response_id=? ORDER BY id DESC LIMIT 1').get(r.id);
+  function submit(u,b){
+    const w=windowOf(b.window),id=u.judge_id||u.team_id;
+    ensure(Date.now()<w.deadline,409,'The response deadline has passed.');
+    const existing=response(w,u.role,id);
+    if(existing){
+      const grant=latest(existing);
+      ensure(grant?.state==='Approved'&&grant.id===b.approval,409,'This submission is locked. Request an update or refresh your form.');
+      ensure(sql("UPDATE slot_requests SET state='Used',used_at=? WHERE id=? AND state='Approved'").run(Date.now(),grant.id).changes,409,'Approval already used.');
+      audit(u.email,'Updated slots','Request #'+grant.id+' · '+w.name);
+    }else ensure(b.approval==null,409,'Refresh this form.');
+    // The grant and the validated response commit together. A failed save leaves it available.
+    return save(w,u.role,id,b);
+  }
+  function ask(u,b){
+    const w=windowOf(b.window),r=response(w,u.role,u.judge_id||u.team_id);
+    ensure(w.deadline>Date.now(),409,'The response deadline has passed.');
+    ensure(r,409,'Submit your slots first.');
+    const id=sql("INSERT OR IGNORE INTO slot_requests(response_id,requested_at,requested_by,state) VALUES(?,?,?,'Pending') RETURNING id")
+      .get(r.id,Date.now(),u.email)?.id;
+    ensure(id,409,'An update is already pending or approved. Refresh the form.');
+    audit(u.email,'Requested slot update','#'+id+' · '+w.name);
+    return {id,state:'Pending'};
+  }
+  function decide(u,b){
+    ensure(Number.isSafeInteger(b.id)&&['Approved','Rejected'].includes(b.state),400,'Choose approve or reject.');
+    const now=Date.now();
+    const result=sql(`UPDATE slot_requests SET state=?,decided_at=?,decided_by=? WHERE id=? AND state='Pending'
+      AND response_id IN (SELECT r.id FROM form_responses r JOIN schedule_windows w ON w.id=r.window_id WHERE w.deadline>?)`)
+      .run(b.state,now,u.email,b.id,now);
+    ensure(result.changes,409,'Request already reviewed or expired. Refresh the list.');
+    audit(u.email,b.state+' slot update','#'+b.id);
+    return {id:b.id,state:b.state};
+  }
+  function requestCounts(){
+    const counts={judge:0,team:0};
+    for(const row of sql(`SELECT r.kind,count(*) n FROM slot_requests q JOIN form_responses r ON r.id=q.response_id
+      JOIN schedule_windows w ON w.id=r.window_id WHERE q.state='Pending' AND w.deadline>? GROUP BY r.kind`).all(Date.now()))
+      counts[row.kind]=row.n;
+    return counts;
+  }
+  function inbox(){
+    return sql(`SELECT q.id,q.requested_at,q.requested_by,q.decided_at,q.decided_by,
+      CASE WHEN q.state IN ('Pending','Approved') AND w.deadline<=? THEN 'Expired' ELSE q.state END state,
+      r.kind,r.participant,r.window_id,w.name form,w.round,w.deadline,coalesce(j.name,t.name) name
+      FROM slot_requests q JOIN form_responses r ON r.id=q.response_id JOIN schedule_windows w ON r.window_id=w.id
+      LEFT JOIN judges j ON r.kind='judge' AND j.id=r.participant
+      LEFT JOIN teams t ON r.kind='team' AND t.id=r.participant ORDER BY q.id DESC`).all(Date.now());
+  }
+  function receipt(q){
+    const w=windowOf(Number(q.get('window'))),kind=q.get('kind'),id=Number(q.get('id'));
+    ensure(['judge','team'].includes(kind)&&Number.isSafeInteger(id),400,'Invalid response.');
+    const r=response(w,kind,id);
+    ensure(r,404,'No submission found.');
+    const ss=new Map(slots(w).map(s=>[s.id,s]));
+    return {submitted:r.submitted_at,notes:r.notes,slots:choices(r).map(x=>({...ss.get(x.id),rank:x.rank}))};
   }
   if(cfg.demo&&cfg.autoSeed&&!sql('SELECT 1 FROM schedule_seed').get()&&sql('SELECT count(*) n FROM judges').get().n===10){
     tx(()=>{
@@ -88,10 +146,21 @@ export function makeSchedule(store,cfg,mail) {
     audit(u.email,b.action,count+' queued for '+w.name);
     return {count};
   }
+  // A form is available in the portal as soon as its invitation is queued.
+  // Team members see their team's outstanding forms, never the leader's choices.
+  function pendingForms(u){
+    const judge=u.role==='judge';
+    const email=judge?u.email:sql("SELECT email FROM team_members WHERE team_id=? AND role='Team lead'").get(u.team_id)?.email;
+    if(!email)return [];
+    return sql(`SELECT DISTINCT w.id FROM email_jobs j JOIN schedule_windows w ON w.id=j.reference_id
+      WHERE j.recipient=? COLLATE NOCASE AND j.category IN ('invite','remind') AND w.deadline>?
+      AND NOT EXISTS (SELECT 1 FROM form_responses r WHERE r.window_id=w.id AND r.kind=? AND r.participant=?)
+      ORDER BY w.deadline,w.id`).all(email,Date.now(),u.role,judge?u.judge_id:u.team_id).map(row=>row.id);
+  }
   function notify(m,kind) {
     const title=({create:'Booking confirmed',patch:'Meeting rescheduled',cancel:'Meeting cancelled',reminder:'Meeting reminder'})[kind];
     const msg=`${m.team} · ${m.round}\n${when(m.starts_at)} · ${(m.ends_at-m.starts_at)/minute} minutes\n`+
-      (kind==='cancel'?'This booking is cancelled.':(m.meet_url||'Simulated local meeting')+'\nPlease join five minutes early.')+'\n'+home()+'/#calendar';
+      (kind==='cancel'?'This booking is cancelled.'+(m.cancellation_reason?'\nReason: '+m.cancellation_reason:''):(m.meet_url||'Simulated local meeting')+'\nPlease join five minutes early.')+'\n'+home()+'/#calendar';
     for(const email of JSON.parse(m.attendees))queue('meeting',m.id,[kind,m.id,m.revision,hash(m.meet_url||'')].join('-'),email,title,msg);
   }
   // Suggested slots are advisory. All restrictions are recomputed under BEGIN IMMEDIATE.
@@ -102,6 +171,7 @@ export function makeSchedule(store,cfg,mail) {
     const held=sql(`SELECT h.*,m.team_id FROM calendar_holds h JOIN meetings m ON m.id=h.meeting_id
       WHERE h.meeting_id!=?`).all(edit).map(h=>({...h,judges:jury(h.meeting_id).map(j=>j.id)}));
     reserved.push(...held);
+    const absent=new Set(edit?[]:sql('SELECT team_id FROM planning_absences WHERE window_id=?').all(w.id).map(x=>x.team_id));
     const candidates=sql('SELECT id,name,external_team_id,domain FROM profiles WHERE registration_verified=1 AND payment_verified=1 ORDER BY id').all()
       .filter(t=>(!edit||t.id===current.team_id)&&!reserved.some(m=>m.team_id===t.id&&m.round===w.round));
     const available=slots(w).filter(s=>s.start_at>Date.now());
@@ -122,7 +192,9 @@ export function makeSchedule(store,cfg,mail) {
       const responses=members.map(([kind,id])=>response(w,kind,id)),prefs=responses.map(choices);
       const missing=responses.filter(r=>!r).length;
       const row={...t,judges:judges.map(({id,name})=>({id,name})),missing,valid:[],suggested:null,reason:'',revision:current?.revision};
-      if(!judges.length)row.reason='No assigned judge';
+      row.absent=absent.has(t.id);
+      if(row.absent)row.reason='Team absent';
+      else if(!judges.length)row.reason='No assigned judge';
       else if(judges.some(j=>!j.active))row.reason='Inactive judge';
       else{
         const lookup=prefs.map(p=>new Map(p.map(x=>[x.id,x])));
@@ -135,7 +207,7 @@ export function makeSchedule(store,cfg,mail) {
         else if(!row.valid.length)row.reason='Team or judge already booked';
         else if(missing)row.reason=missing+' missing response(s) · confirm manually';
       }
-      row.stamp=hash(JSON.stringify([row.id,row.judges,w.id,responses,prefs,row.revision]));
+      row.stamp=hash(JSON.stringify([row.id,row.judges,w.id,responses,prefs,row.revision,row.absent]));
       return row;
     });
     // Schedule constrained teams first. Favour rankings, preferred times and lighter days.
@@ -160,11 +232,12 @@ export function makeSchedule(store,cfg,mail) {
     if(!cfg.demo)sql('INSERT OR IGNORE INTO calendar_holds VALUES(?,?,?,?,?)')
       .run(m.id,m.slot_id,m.starts_at,m.ends_at,m.buffer);
   }
-  function cancel(m,actor,reason){
+  function cancel(m,actor,reason,publicReason=null){
     ensure(m&&['Scheduled','Pending sync'].includes(m.status),409,'Meeting cannot be cancelled.');
     hold(m);
-    sql(`UPDATE meetings SET status='Cancelled',sync_status='Pending',operation='cancel',meet_url=NULL,error=NULL,
-      revision=revision+1,last_check=0 WHERE id=?`).run(m.id);
+    sql('DELETE FROM bulk_wait WHERE waiting=?').run(m.id);
+    sql(`UPDATE meetings SET cancellation_reason=?,status='Cancelled',sync_status='Pending',operation='cancel',meet_url=NULL,error=NULL,
+      revision=revision+1,last_check=0 WHERE id=?`).run(publicReason,m.id);
     sql("DELETE FROM email_jobs WHERE category='meeting' AND reference_id=? AND status IN ('pending','failed')").run(m.id);
     notify(find(m.id),'cancel');audit(actor,'Cancelled',reason,m.id);
   }
@@ -179,7 +252,14 @@ export function makeSchedule(store,cfg,mail) {
     const proposal=plan(w,edit),ids=[],bySlot=new Map(slots(w).map(s=>[s.id,s]));
     for(const item of b.rows){
       const t=proposal.find(x=>x.id===item.team);
-      ensure(t&&t.stamp===item.stamp&&t.valid.some(x=>x.id===item.slot),409,'Stale review, conflicting booking or invalid slot. Refresh the plan.');
+      ensure(t&&t.stamp===item.stamp,409,'Stale review. Refresh the plan.');
+      if(item.absent===true){
+        ensure(!edit&&!t.absent&&item.slot==null,409,'Refresh the plan before marking absent.');
+        sql('INSERT INTO planning_absences VALUES(?,?,?,?)').run(w.id,t.id,u.email,Date.now());
+        audit(u.email,'Team absent',t.name+' · '+w.name);
+        continue;
+      }
+      ensure(!t.absent&&t.valid.some(x=>x.id===item.slot),409,'Conflicting booking or invalid slot. Refresh the plan.');
       ensure(!t.missing || item.manual===true,409,'Confirm missing availability explicitly.');
       const s=bySlot.get(item.slot);
       const judges=panel(t.id);
@@ -205,15 +285,16 @@ export function makeSchedule(store,cfg,mail) {
       audit(u.email,edit?'Rescheduled':'Reserved',t.name+' · '+when(s.start_at)+(t.missing?' · manual confirmation':''),id);
       ids.push(id);
     }
-    return {ids};
+    return {ids,absent:b.rows.length-ids.length};
   }
+  const bulk=makeBulk({sql,cfg,find,panel,jury,hold,cancel,audit,when});
   let running=false;
   async function processSync(){
     if(running)return;
     running=true;
     try{
       for(let i=0;i<40;i++){
-        const m=sql(selectMeeting+`WHERE (sync_status='Pending' AND last_check<?)
+        const m=sql(selectMeeting+`WHERE (sync_status='Pending' AND last_check<? AND NOT EXISTS(SELECT 1 FROM bulk_wait WHERE waiting=m.id))
           OR (sync_status='Synced' AND status='Scheduled' AND last_check<?) ORDER BY last_check,id LIMIT 1`)
           .get(Date.now()-15000,Date.now()-900000);
         if(!m)break;
@@ -223,6 +304,12 @@ export function makeSchedule(store,cfg,mail) {
         tx(()=>{
           const now=find(m.id);
           if(now.revision!==m.revision||now.operation!==m.operation)return;
+          // A bulk patch keeps the original conference. Flag any provider discrepancy for review.
+          const preserve=m.status==='Pending sync'&&m.meet_url;
+          if(preserve&&result.retryConference)
+            result={state:'Discrepancy',error:'The original Meet conference failed. Check the organizer calendar before retrying.'};
+          if(preserve&&result.state==='Synced'&&result.link!==preserve)
+            result={state:'Discrepancy',error:'Google returned a different Meet link. Check the original event before retrying.'};
           if(result.state==='Synced'&&result.link){
             const code=result.link.split('?')[0].replace(/\/+$/,'').toLowerCase();
             sql('INSERT OR IGNORE INTO conference_codes VALUES(?,?)').run(code,m.id);
@@ -230,10 +317,13 @@ export function makeSchedule(store,cfg,mail) {
               result={state:'Failed',error:'Calendar reused a Meet link. Retry to request a separate conference.',retryConference:true};
           }
           const good=['Synced','Simulated'].includes(result.state);
-          if(good)sql('DELETE FROM calendar_holds WHERE meeting_id=?').run(m.id);
+          if(good){
+            sql('DELETE FROM calendar_holds WHERE meeting_id=?').run(m.id);
+            sql('DELETE FROM bulk_wait WHERE predecessor=?').run(m.id);
+          }
           const op=good||result.state==='Pending'?'check':result.retryConference?'conference':m.operation;
           const status=good&&now.status==='Pending sync'?'Scheduled':now.status;
-          const link=good?result.link:null;
+          const link=good?result.link:preserve||null;
           sql(`UPDATE meetings SET status=?,sync_status=?,operation=?,meet_url=?,error=?,last_check=?,request_id=? WHERE id=?`)
             .run(status,result.state,op,link,result.error||null,Date.now(),result.retryConference?token():m.request_id,m.id);
           if(good&&status==='Scheduled'&&(now.status==='Pending sync'||(now.meet_url!==link&&link)))
@@ -271,11 +361,12 @@ export function makeSchedule(store,cfg,mail) {
         return {...p,submitted:r?.submitted_at,notes:r?.notes,count:choices(r).length};
       });
     }else{
+      data.pendingForms=pendingForms(u);
       data.context=judge?sql('SELECT t.name FROM teams t JOIN assignments a ON a.team_id=t.id WHERE a.judge_id=?').all(u.judge_id).map(x=>x.name).join(', '):
         sql('SELECT name FROM teams WHERE id=?').get(u.team_id)?.name;
       if(w&&(judge||u.position==='Team lead')){
         const r=response(w,u.role,judge?u.judge_id:u.team_id);
-        data.mine={submitted:r?.submitted_at,notes:r?.notes,slots:choices(r)};
+        data.mine={request:latest(r),submitted:r?.submitted_at,notes:r?.notes,slots:choices(r)};
       }
     }
     return data;
@@ -304,17 +395,44 @@ export function makeSchedule(store,cfg,mail) {
     }
     return {ok:true};
   }
+  // Multiple administrators see the same overview. Reuse a single snapshot only
+  // while the DB is unchanged. Judges and members must always use their own view.
+  let lastOverview;
+  function overview(u,q){
+    if(u.role!=='admin'||cfg.admins.size<2)return view(u,q);
+    const window=q.get('window');
+    const changes=sql('SELECT total_changes() AS n').get().n;
+    const version=sql('PRAGMA data_version').get().data_version;
+    if(!lastOverview||lastOverview.window!==window||lastOverview.changes!==changes||lastOverview.version!==version)
+      lastOverview={window,changes,version,data:view(u,q)};
+    return lastOverview.data;
+  }
   async function handle(u,method,path,q,b,res){
     const op=method+' '+path;
-    if(op==='GET overview')return send(res,view(u,q));
-    if(op==='POST respond'){
+    if(op==='GET overview')return send(res,overview(u,q));
+    if(op==='GET pending-forms'){
+      ensure(u.role==='judge'||u.role==='team',403,'Only for judge and team accounts.');
+      return send(res,pendingForms(u));
+    }
+    if(op==='POST respond'||op==='POST request-update'){
       ensure(u.role==='judge'||(u.role==='team'&&u.position==='Team lead'),403,'Only judges or team leaders can submit.');
-      return send(res,tx(()=>save(windowOf(b.window),u.role,u.judge_id||u.team_id,b)));
+      return send(res,tx(()=>op==='POST respond'?submit(u,b):ask(u,b)));
     }
     if(op==='POST change'){
       const result=tx(()=>change(u,b));void tick();return send(res,result);
     }
     ensure(u.role==='admin',403,'Admin only.');
+    if(op==='POST bulk-preview')return send(res,bulk(u,b,false));
+    if(op==='GET response')return send(res,receipt(q));
+    if(op==='GET request-count')return send(res,requestCounts());
+    if(op==='GET requests')return send(res,inbox());
+    if(op==='POST decide')return send(res,tx(()=>decide(u,b)));
+    if(op==='POST restore-team')return send(res,tx(()=>{
+      const w=windowOf(b.window);
+      ensure(Number.isSafeInteger(b.team)&&sql('DELETE FROM planning_absences WHERE window_id=? AND team_id=?').run(w.id,b.team).changes,409,'Refresh the plan.');
+      audit(u.email,'Restored to plan','Team '+b.team+' · '+w.name);
+      return {ok:true};
+    }));
     if(op==='GET plan'){
       const edit=Number(q.get('edit')||0);
       ensure(Number.isSafeInteger(edit)&&edit>=0,400,'Choose a meeting.');
@@ -336,6 +454,7 @@ export function makeSchedule(store,cfg,mail) {
       res.writeHead(303,{Location:'/#calendar'});return res.end();
     }
     const result=tx(()=>{
+      if(op==='POST bulk-apply')return bulk(u,b,true);
       if(op==='POST window')return create(b,u.email);
       if(op==='POST invite')return invites(u,b);
       if(op==='POST book')return book(u,b);

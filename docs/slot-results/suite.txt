@@ -1,0 +1,70 @@
+✔ Mock Google OAuth binds state to one session and stores only encrypted refresh data (60.179019ms)
+✔ Mock Calendar transport tests pending conferences, failure, retry, update, discrepancy and cancellation (24.241767ms)
+✔ Disconnected organizer keeps a failed booking reserved for safe retry (149.05604ms)
+✔ Admin Meet test creates an invitation-free event, moves, checks and cleans it up (19.958997ms)
+✔ Production admin list is normalized, distinct and isolated from demo and local modes (5.62003ms)
+✔ Reject admin overlap both at roster import and when opening an existing event database (13.021928ms)
+✔ Independent administrators use their own codes, identities, audit records and sessions (124.573139ms)
+✔ Peer budget remains finite and the per-email safeguard still applies (34.614986ms)
+✔ Parallel outbox shares pacing, retries with the same ID and processes stale jobs once (662.913622ms)
+✔ A shared admin calendar refreshes after another admin changes the schedule (40.84825ms)
+✔ Application quota accepts 25,000 simulated messages and stops the next one (349.846885ms)
+✔ Heartbeat catches up after scheduler delays, expires revoked requests and removes closed streams (17.175822ms)
+✔ Private settings stay out of the demo and each mode uses its own database (4.114381ms)
+✔ No demo addresses enter the trial and its admin cannot be a judge (2.799954ms)
+✔ Role checks, loopback origin and hostname, local cookies and Resend status are enforced (527.746203ms)
+✔ Judges cannot access provider checks and private files are never static assets (43.909701ms)
+✔ Repeated reads see the latest file, dropped access, withdrawals and large streamed attachments (237.193573ms)
+✔ Event roster rejects inactive judges, unverified teams and invalid domains before import (9.618244ms)
+✔ The per-process mail limiter spaces concurrent provider calls and preserves their request IDs (522.027107ms)
+✔ Reopening a file database preserves the demo roster and migrations without duplicate records (33.665365ms)
+✔ Window boundaries and conversion to UTC, durations, buffer, deadline and role checks (163.91548ms)
+✔ Private form updates preserve ranking and notes. Only the leader may submit (107.385404ms)
+✔ Invites are personalized and idempotent. Only nonrespondents get a daily reminder (85.145514ms)
+✔ Shared-panel matching, ranked suggestions, no shared slot and missing response confirmation (39.36192ms)
+✔ Bulk review rejects conflicts atomically, including simultaneous judges and stale preferences (45.583484ms)
+✔ Two admin sessions racing for a judge or the same team cannot double-book (39.048516ms)
+✔ Buffer applies across windows, even if the meeting ends at the other start (35.913112ms)
+✔ Book, update same event, isolate calendars, notify all attendees and cancel (53.300285ms)
+✔ Judge completion and absence require assignment. Reminder jobs deduplicate (51.517558ms)
+Delivery failed for job 2 Mail service daily limit reached. Retry tomorrow.
+Delivery failed for job 3 Mail service daily limit reached. Retry tomorrow.
+Delivery failed for job 4 Mail service daily limit reached. Retry tomorrow.
+✔ Daily email quota and failed mail retry never erase a reservation (61.423426ms)
+✔ Failed move holds the original slot until Calendar confirms the change (133.839697ms)
+✔ Failed cancel holds the original slot until Calendar confirms the change (127.433032ms)
+✔ The approved temple login keeps the animation and omits pause and preview switches (2.06771ms)
+✔ Registered email, role controls and live sign-in with no demo prompts (17.920964ms)
+✔ Rendered judge controls request and verify a single code and load the correct session (115.762344ms)
+✔ Rendered team controls request and verify a single code and load the correct session (70.840222ms)
+✔ Rendered admin controls request and verify a single code and load the correct session (44.220649ms)
+✔ Incorrect code shows feedback, re-enables controls and allows correction or change of email (39.611655ms)
+✔ Resend waits for the cooldown, invalidates the previous code and signs in with the replacement (48.749833ms)
+✔ team approvals are private, single-use, atomic and scoped to the actual response (295.305042ms)
+✔ judge approvals are private, single-use, atomic and scoped to the actual response (100.955234ms)
+✔ Only one initial submission wins and approval does not carry to another form (45.601886ms)
+✔ Pre-booking absence is reversible, audited and never sends an invitation or reserves time (49.719485ms)
+✔ Only the specified workflow is enabled, including for a signed-in organizer (128.706471ms)
+✔ Each app owns its sign-in cookie, protects the judge dashboard and restricts team login (40.507255ms)
+✔ Production settings separate real storage from demo and enforce an HTTPS origin (2.401188ms)
+✔ Team login can see its own schedule but cannot open judge content or manage meetings (34.106795ms)
+✔ Two bookings through simulated OAuth with guests reject a reused Meet URL, then recover and notify once (96.449095ms)
+✔ Four animated domain headers use approved symbols, a statue and correct judge identity (115.229937ms)
+✔ Team gets its own track, organizer and unknown domains have the event header, logout clears session (40.321286ms)
+✔ Approved assets are local and the page is selected by the server session (24.781482ms)
+✔ Demo domains and accessible EdTech example files match the four event tracks (28.295449ms)
+Organizer authorization saved. Close this tab and return to VS Code.
+✔ Local bootstrap uses exact loopback redirect, one-time start and scoped Google consent with encrypted storage (58.158587ms)
+✔ Gmail trial rejects account mismatch, sending to unrelated inboxes and production mode (13.896978ms)
+✔ Guided three-role rehearsal uses real HTTP and simulated Google services for private test, OTP, invitations, rankings, booking, move, reminders and cleanup (1756.165015ms)
+OTP mail delivery failed
+✔ Delayed OTP acknowledgement and late failure are reported without exposing a live code (50.54445ms)
+✔ Interrupted Gmail sends require review and a deliberate retry (8.976322ms)
+ℹ tests 57
+ℹ suites 0
+ℹ pass 57
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2651.160783

@@ -35,7 +35,11 @@ export function portal(cfg) {
   if(cfg.autoSeed) seed(store,cfg.local?trialRecords(cfg):cfg.seedPath);
   if(!cfg.demo&&!cfg.local&&!cfg.transport&&store.sql("SELECT 1 FROM judges WHERE email LIKE '%.test' UNION SELECT 1 FROM team_members WHERE email LIKE '%.test'").get())
     throw Error('Demo records cannot be used for production.');
-  if(store.sql('SELECT 1 FROM judges WHERE email=? UNION SELECT 1 FROM team_members WHERE email=? COLLATE NOCASE').get(cfg.admin,cfg.admin)) throw Error('The admin must have a separate email.');
+  const overlap=store.sql('SELECT 1 FROM judges WHERE email=? UNION SELECT 1 FROM team_members WHERE email=? COLLATE NOCASE');
+  for(const email of cfg.admins)if(overlap.get(email,email)){
+    store.db.close();
+    throw Error('Each admin must have a separate email.');
+  }
   const mail=makeMailer(store,cfg), auth=makeAuth(store,cfg,mail);
   const events=makeEvents(auth);
   const schedule=scheduleModule?.makeSchedule(store,cfg,mail);

@@ -1,0 +1,182 @@
+{
+  "scope": "Loopback HTTP, SQLite, immediate synthetic email and Google responses",
+  "runtime": "v24.24.0",
+  "platform": "linux",
+  "users": 9310,
+  "admins": 210,
+  "teams": 2100,
+  "judges": 700,
+  "members": 8400,
+  "formAuthors": 2800,
+  "bookings": 2100,
+  "batches": 21,
+  "limit": 3010,
+  "peerLimit": 10000,
+  "importMs": 99,
+  "elapsedMs": 81891,
+  "requests": 93712,
+  "expectedRejections": 5600,
+  "peakHttp": 3010,
+  "events": 2100,
+  "mailCount": 22610,
+  "codes": 9310,
+  "noticeRecipients": 9100,
+  "peakMiB": 624,
+  "unexpectedFailures": 0,
+  "database": "ok",
+  "waves": [
+    {
+      "name": "Request sign-in code",
+      "users": 9310,
+      "elapsedMs": 11053,
+      "p50": 5093,
+      "p95": 10147,
+      "p99": 10497,
+      "max": 10553
+    },
+    {
+      "name": "Verify sign-in",
+      "users": 9310,
+      "elapsedMs": 4142,
+      "p50": 2847,
+      "p95": 3480,
+      "p99": 3607,
+      "max": 3608
+    },
+    {
+      "name": "Verify account",
+      "users": 9310,
+      "elapsedMs": 3034,
+      "p50": 2023,
+      "p95": 2666,
+      "p99": 2722,
+      "max": 2723
+    },
+    {
+      "name": "Before invitations",
+      "users": 9100,
+      "elapsedMs": 3044,
+      "p50": 1742,
+      "p95": 2675,
+      "p99": 2680,
+      "max": 2725
+    },
+    {
+      "name": "Form badge visible",
+      "users": 9100,
+      "elapsedMs": 3928,
+      "p50": 1952,
+      "p95": 3533,
+      "p99": 3557,
+      "max": 3602
+    },
+    {
+      "name": "Initial form",
+      "users": 2800,
+      "elapsedMs": 1587,
+      "p50": 1439,
+      "p95": 1487,
+      "p99": 1489,
+      "max": 1491
+    },
+    {
+      "name": "Form badge cleared",
+      "users": 9100,
+      "elapsedMs": 2165,
+      "p50": 1323,
+      "p95": 1932,
+      "p99": 1934,
+      "max": 1946
+    },
+    {
+      "name": "Blocked duplicate",
+      "users": 2800,
+      "elapsedMs": 1178,
+      "p50": 1086,
+      "p95": 1094,
+      "p99": 1094,
+      "max": 1095
+    },
+    {
+      "name": "Request one edit",
+      "users": 2800,
+      "elapsedMs": 1061,
+      "p50": 973,
+      "p95": 991,
+      "p99": 991,
+      "max": 991
+    },
+    {
+      "name": "Admin badge",
+      "users": 210,
+      "elapsedMs": 233,
+      "p50": 217,
+      "p95": 225,
+      "p99": 225,
+      "max": 225
+    },
+    {
+      "name": "Inspect received response",
+      "users": 2800,
+      "elapsedMs": 1136,
+      "p50": 1035,
+      "p95": 1064,
+      "p99": 1066,
+      "max": 1066
+    },
+    {
+      "name": "Admin approval",
+      "users": 2800,
+      "elapsedMs": 2986,
+      "p50": 2878,
+      "p95": 2895,
+      "p99": 2899,
+      "max": 2899
+    },
+    {
+      "name": "Approved revision",
+      "users": 2800,
+      "elapsedMs": 2843,
+      "p50": 2696,
+      "p95": 2716,
+      "p99": 2719,
+      "max": 2721
+    },
+    {
+      "name": "Deny approval reuse",
+      "users": 2800,
+      "elapsedMs": 1215,
+      "p50": 1116,
+      "p95": 1122,
+      "p99": 1122,
+      "max": 1123
+    },
+    {
+      "name": "Private calendar",
+      "users": 9100,
+      "elapsedMs": 7210,
+      "p50": 4630,
+      "p95": 6705,
+      "p99": 7042,
+      "max": 7129
+    },
+    {
+      "name": "Admin calendar",
+      "users": 210,
+      "elapsedMs": 4778,
+      "p50": 3283,
+      "p95": 4639,
+      "p99": 4751,
+      "max": 4775
+    },
+    {
+      "name": "Logout",
+      "users": 9310,
+      "elapsedMs": 1640,
+      "p50": 1122,
+      "p95": 1375,
+      "p99": 1383,
+      "max": 1383
+    }
+  ]
+}

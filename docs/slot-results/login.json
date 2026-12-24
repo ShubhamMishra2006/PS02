@@ -1,0 +1,37 @@
+{
+  "profile": "portals",
+  "mode": "paced OTP only, simulated provider",
+  "admins": 210,
+  "judges": 700,
+  "participants": 8400,
+  "teams": 2100,
+  "peerLimit": 10000,
+  "users": 9310,
+  "rate": 40,
+  "providerDelayMs": 80,
+  "pending": 9231,
+  "statusPolls": 240649,
+  "verifiedIdentities": 9310,
+  "failedUsers": 0,
+  "elapsedMs": 243269,
+  "fromLaunchToAckMs": {
+    "p50": 120101,
+    "p95": 226481,
+    "p99": 236044,
+    "max": 238391
+  },
+  "fromLaunchToIdentityMs": {
+    "p50": 122338,
+    "p95": 228636,
+    "p99": 238151,
+    "max": 242620
+  },
+  "requests": 268579,
+  "expectedRejections": 0,
+  "peakHttp": 1500,
+  "events": 0,
+  "mailCount": 9310,
+  "codes": 9310,
+  "noticeRecipients": 0,
+  "peakMiB": 532
+}

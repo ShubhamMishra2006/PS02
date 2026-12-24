@@ -1,0 +1,219 @@
+{
+  "scope": "Loopback HTTP, SQLite, immediate synthetic email and Google responses",
+  "runtime": "v24.24.0",
+  "platform": "linux",
+  "users": 9310,
+  "admins": 210,
+  "teams": 2100,
+  "judges": 700,
+  "members": 8400,
+  "formAuthors": 2800,
+  "bookings": 2100,
+  "batches": 21,
+  "limit": 3010,
+  "peerLimit": 10000,
+  "bulk": {
+    "syntheticDailyLimit": 50000,
+    "move": {
+      "action": "move",
+      "meetings": 2100,
+      "previewMs": 252,
+      "commitMs": 708,
+      "syncedMs": 5027,
+      "emails": 10500
+    },
+    "cancel": {
+      "action": "cancel",
+      "meetings": 2100,
+      "previewMs": 185,
+      "commitMs": 6153,
+      "syncedMs": 8318,
+      "emails": 10500
+    }
+  },
+  "importMs": 120,
+  "elapsedMs": 81187,
+  "requests": 111916,
+  "expectedRejections": 5600,
+  "peakHttp": 3010,
+  "events": 2100,
+  "mailCount": 43610,
+  "codes": 9310,
+  "noticeRecipients": 9100,
+  "peakMiB": 631,
+  "unexpectedFailures": 0,
+  "database": "ok",
+  "waves": [
+    {
+      "name": "Request sign-in code",
+      "users": 9310,
+      "elapsedMs": 5882,
+      "p50": 3163,
+      "p95": 5378,
+      "p99": 5473,
+      "max": 5499
+    },
+    {
+      "name": "Verify sign-in",
+      "users": 9310,
+      "elapsedMs": 2317,
+      "p50": 1443,
+      "p95": 1971,
+      "p99": 2004,
+      "max": 2004
+    },
+    {
+      "name": "Verify account",
+      "users": 9310,
+      "elapsedMs": 1668,
+      "p50": 1021,
+      "p95": 1402,
+      "p99": 1428,
+      "max": 1429
+    },
+    {
+      "name": "Before invitations",
+      "users": 9100,
+      "elapsedMs": 1768,
+      "p50": 1165,
+      "p95": 1545,
+      "p99": 1547,
+      "max": 1559
+    },
+    {
+      "name": "Form badge visible",
+      "users": 9100,
+      "elapsedMs": 1646,
+      "p50": 1040,
+      "p95": 1437,
+      "p99": 1444,
+      "max": 1462
+    },
+    {
+      "name": "Initial form",
+      "users": 2800,
+      "elapsedMs": 1099,
+      "p50": 1030,
+      "p95": 1034,
+      "p99": 1034,
+      "max": 1034
+    },
+    {
+      "name": "Form badge cleared",
+      "users": 9100,
+      "elapsedMs": 1632,
+      "p50": 1028,
+      "p95": 1435,
+      "p99": 1438,
+      "max": 1446
+    },
+    {
+      "name": "Blocked duplicate",
+      "users": 2800,
+      "elapsedMs": 849,
+      "p50": 790,
+      "p95": 793,
+      "p99": 793,
+      "max": 794
+    },
+    {
+      "name": "Request one edit",
+      "users": 2800,
+      "elapsedMs": 854,
+      "p50": 790,
+      "p95": 796,
+      "p99": 796,
+      "max": 796
+    },
+    {
+      "name": "Admin badge",
+      "users": 210,
+      "elapsedMs": 215,
+      "p50": 210,
+      "p95": 211,
+      "p99": 211,
+      "max": 211
+    },
+    {
+      "name": "Inspect received response",
+      "users": 2800,
+      "elapsedMs": 777,
+      "p50": 714,
+      "p95": 722,
+      "p99": 722,
+      "max": 722
+    },
+    {
+      "name": "Admin approval",
+      "users": 2800,
+      "elapsedMs": 2617,
+      "p50": 2551,
+      "p95": 2560,
+      "p99": 2561,
+      "max": 2561
+    },
+    {
+      "name": "Approved revision",
+      "users": 2800,
+      "elapsedMs": 1475,
+      "p50": 1409,
+      "p95": 1411,
+      "p99": 1411,
+      "max": 1412
+    },
+    {
+      "name": "Deny approval reuse",
+      "users": 2800,
+      "elapsedMs": 965,
+      "p50": 903,
+      "p95": 909,
+      "p99": 909,
+      "max": 909
+    },
+    {
+      "name": "Private calendar",
+      "users": 9100,
+      "elapsedMs": 6334,
+      "p50": 4400,
+      "p95": 6087,
+      "p99": 6093,
+      "max": 6135
+    },
+    {
+      "name": "Admin calendar",
+      "users": 210,
+      "elapsedMs": 4144,
+      "p50": 3049,
+      "p95": 3964,
+      "p99": 4095,
+      "max": 4142
+    },
+    {
+      "name": "Read calendars after move",
+      "users": 9100,
+      "elapsedMs": 5825,
+      "p50": 3965,
+      "p95": 5581,
+      "p99": 5589,
+      "max": 5625
+    },
+    {
+      "name": "Read calendars after cancel",
+      "users": 9100,
+      "elapsedMs": 6195,
+      "p50": 4281,
+      "p95": 5963,
+      "p99": 5970,
+      "max": 6014
+    },
+    {
+      "name": "Logout",
+      "users": 9310,
+      "elapsedMs": 1149,
+      "p50": 701,
+      "p95": 924,
+      "p99": 942,
+      "max": 943
+    }
+  ]
+}

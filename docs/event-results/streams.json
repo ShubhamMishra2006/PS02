@@ -1,0 +1,94 @@
+{
+  "product": "Meeting scheduling",
+  "scope": "Local synthetic HTTP, no external providers",
+  "node": "v24.24.0",
+  "platform": "linux x64",
+  "availableCPUs": 9,
+  "sessions": 1000,
+  "streamsAtEnd": 1000,
+  "streamDrops": 0,
+  "expired": 0,
+  "peakInFlight": 35,
+  "setupRequests": 4000,
+  "setupSeconds": 2.78,
+  "logoutChecks": 1000,
+  "logoutFailures": 0,
+  "requestedSeconds": 30,
+  "elapsedSeconds": 30.01,
+  "targetSecondsBetweenStarts": 5,
+  "requests": 6000,
+  "p50_ms": 1,
+  "p95_ms": 21,
+  "p99_ms": 53,
+  "max_ms": 174,
+  "failed": 0,
+  "bytes": 85333459,
+  "requestsPerSecond": 200,
+  "operations": [
+    {
+      "name": "Teams",
+      "requests": 1000,
+      "p50_ms": 1,
+      "p95_ms": 20,
+      "p99_ms": 51,
+      "max_ms": 173,
+      "errors": 0
+    },
+    {
+      "name": "Identity",
+      "requests": 1000,
+      "p50_ms": 1,
+      "p95_ms": 21,
+      "p99_ms": 42,
+      "max_ms": 173,
+      "errors": 0
+    },
+    {
+      "name": "Profile",
+      "requests": 1000,
+      "p50_ms": 1,
+      "p95_ms": 22,
+      "p99_ms": 48,
+      "max_ms": 173,
+      "errors": 0
+    },
+    {
+      "name": "Slide",
+      "requests": 1000,
+      "p50_ms": 1,
+      "p95_ms": 22,
+      "p99_ms": 53,
+      "max_ms": 174,
+      "errors": 0
+    },
+    {
+      "name": "Calendar",
+      "requests": 1000,
+      "p50_ms": 2,
+      "p95_ms": 20,
+      "p99_ms": 58,
+      "max_ms": 165,
+      "errors": 0
+    },
+    {
+      "name": "Preference save",
+      "requests": 1000,
+      "p50_ms": 1,
+      "p95_ms": 21,
+      "p99_ms": 52,
+      "max_ms": 164,
+      "errors": 0
+    }
+  ],
+  "intervals": [
+    {
+      "elapsed_s": 30,
+      "activeStreams": 1000,
+      "requests": 6000,
+      "p50_ms": 1,
+      "p95_ms": 21,
+      "p99_ms": 53,
+      "max_ms": 174
+    }
+  ]
+}

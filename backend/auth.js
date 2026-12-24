@@ -21,8 +21,8 @@ export function makeAuth({sql,tx},cfg,mailer) {
     const u=sql(`SELECT s.role,s.judge_id,s.email,coalesce(j.name,m.name) AS name,coalesce(j.domain,p.domain) AS domain,m.team_id,m.id AS member_id,m.role AS position FROM sessions s
       LEFT JOIN judges j ON j.id=s.judge_id
       LEFT JOIN team_members m ON s.role='team' AND m.email=s.email COLLATE NOCASE LEFT JOIN teams t ON t.id=m.team_id LEFT JOIN problems p ON p.id=t.problem_id WHERE s.token_hash=? AND s.revoked_at IS NULL
-      AND s.expires_at>? AND ((s.role='admin' AND s.email=?) OR (j.active=1 AND s.email=j.email) OR (s.role='team' AND m.id IS NOT NULL))`).get(key,Date.now(),cfg.admin);
-    if (!u) return null;
+      AND s.expires_at>? AND (s.role='admin' OR (s.role='judge' AND j.active=1 AND s.email=j.email) OR (s.role='team' AND m.id IS NOT NULL))`).get(key,Date.now());
+    if (!u || (u.role==='admin'&&!cfg.admins.has(u.email))) return null;
     return {...u, name:u.name||(cfg.demo||cfg.local?'PRO MAN':'Administrator'), key};
   }
   const pending=new Map();
@@ -40,7 +40,7 @@ export function makeAuth({sql,tx},cfg,mailer) {
     const judge=role==='judge'?sql('SELECT id FROM judges WHERE email=? AND active=1').get(email):null;
     const id=token(), now=Date.now(), wait=cfg.demo?5:30;
     const answer={id,wait,expires:300};
-    if (role==='judge'?!judge:role==='team'?!sql('SELECT id FROM team_members WHERE email=? COLLATE NOCASE').get(email):email!==cfg.admin) {
+    if (role==='judge'?!judge:role==='team'?!sql('SELECT id FROM team_members WHERE email=? COLLATE NOCASE').get(email):!cfg.admins.has(email)) {
       ensure(!cfg.demo,403,'No active '+role+' account matches this email.');
       return answer; // Same response shape for unknown addresses in live mode.
     }
@@ -85,7 +85,7 @@ export function makeAuth({sql,tx},cfg,mailer) {
         expires_at>? AND attempts<5 RETURNING *`).get(b.id,now);
       if (!c || !timingSafeEqual(Buffer.from(c.otp_hash),Buffer.from(otpHash(c.id,b.code)))) return false;
       if (c.role==='judge' && !sql('SELECT 1 FROM judges WHERE id=? AND active=1 AND email=?').get(c.judge_id,c.email)) return false;
-      if (c.role==='admin' && c.email!==cfg.admin) return false;
+      if (c.role==='admin' && !cfg.admins.has(c.email)) return false;
       if (c.role==='team' && (!cfg.schedule || !sql('SELECT id FROM team_members WHERE email=? COLLATE NOCASE').get(c.email))) return false;
       sql('UPDATE otp_sessions SET used_at=? WHERE id=?').run(now,c.id);
       sql('UPDATE sessions SET revoked_at=? WHERE token_hash=?').run(now,sessionKey(req));

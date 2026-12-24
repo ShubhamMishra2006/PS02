@@ -57,7 +57,7 @@ function chrome(path=""){
   const items=[];
   if(p.assignments)items.push(admin?['assignments','Assignments','Users']:['teams','My teams','LayoutGrid']);
   if(p.schedule){
-    items.push(['calendar','Calendar','Clock3'],['availability',admin?'Responses':'Availability','ClipboardList']);
+    items.push(['calendar','Calendar','Clock3'],['availability',admin?'Responses':judge?'Slot booking':'Preferred slot','ClipboardList']);
     if(admin)items.push(['plan','Schedule','ListChecks'],['notifications','Mail & activity','Mail']);
   }
   if(p.scores){
@@ -65,12 +65,15 @@ function chrome(path=""){
     if(admin)items.push(['rubrics','Rubrics','BookOpen']);
   }
   if(admin&&!me.demo)items.push(['checks','Live checks','ShieldCheck']);
+  if(admin&&p.schedule)items.push(['requests','Slot update requests','RefreshCw']);
   let active=path.split('/')[0]||items[0][0];
   active=({team:items[0][0],score:'scores',archive:'scores',history:'assignments'})[active]||active;
+  const badge=id=>id==='requests'?'<span id="requestBadge" aria-live="polite" hidden></span>':
+    id==='availability'&&!admin?'<span class="formBadge" role="status" hidden></span>':'';
   const section=admin?'Administrator':judge?'Judge · '+esc(u.domain):'Team · '+esc(u.position);
-  $('header').innerHTML=`<div class="headRow"><div class="wrap top ${items.length>2?'many':''}">
+  $('header').innerHTML=`<div class="headRow"><div class="wrap top ${admin?'many':''}">
     <a class="brand" href="#${items[0][0]}" aria-label="TechFiesta ’27 home"><span class="crest" aria-hidden="true"></span><span class="wordmark" aria-hidden="true"></span></a>
-    <nav class="appnav" aria-label="Workspace">${items.map(([id,label,key])=>`<a href="#${id}" class="row ${id===active?'current':''}" ${id===active?'aria-current="page"':''}>${icon(key,16)}${label}</a>`).join('')}</nav>
+    <nav class="appnav" aria-label="Workspace">${items.map(([id,label,key])=>`<a href="#${id}" class="row ${id===active?'current':''}" ${id===active?'aria-current="page"':''}>${icon(key,16)}${label}${badge(id)}</a>`).join('')}</nav>
     <div class="row account"><span class="avatar">${initials(u.name)}</span><div><b>${esc(u.name)}</b><small>${section}</small></div>
     <button class="outline" type="button" id="logout" aria-label="Sign out" title="Sign out">${icon('LogOut',17)}<span>Sign out</span></button></div>
     </div></div>
@@ -81,7 +84,8 @@ function chrome(path=""){
 function workspaceStars(sky){
   const stage=sky,stars=sky.getContext('2d');
   const {PI,sin,cos,sqrt,max,min,abs}=Math,turn=2*PI;
-  let clock=0,prev=0,frame,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let clock=0,prev=0,frame;
   
 const starField=[];
 let lastTwinkle=-Infinity;
@@ -129,35 +133,69 @@ function twinkle(now){
 }
 
   const animate=now=>{
-    if(paused||document.hidden)return;
+    if(reduced.matches||document.hidden)return;
     clock+=min(140,now-prev);prev=now;
     if(clock-lastTwinkle>=60)twinkle(clock);
     frame=requestAnimationFrame(animate);
   };
   const sync=()=>{
     cancelAnimationFrame(frame);
-    if(!paused&&!document.hidden){prev=performance.now();frame=requestAnimationFrame(animate)}
+    if(!reduced.matches&&!document.hidden){prev=performance.now();frame=requestAnimationFrame(animate)}
   };
   document.addEventListener('visibilitychange',sync);
   new ResizeObserver(paintStars).observe(stage);
   paintStars();sync();
-  return value=>{paused=value;sync()};
+  reduced.addEventListener('change',sync);
 }
 
-let setPause;
-try{setPause=workspaceStars($('#night'))}catch{}
-const pref=matchMedia('(prefers-reduced-motion: reduce)');
-let paused=pref.matches;
-function motionControl(){
- const b=$('#motion');
- if(!b)return;
- document.body.toggleAttribute('data-rim-paused',paused);
- setPause?.(paused);
- b.textContent=paused?'Resume motion':'Pause motion';
- b.onclick=()=>{paused=!paused;motionControl()};
+try{workspaceStars($('#night'))}catch{}
+
+// Refresh the small list without replacing the page or interrupting an open draft.
+let stopForms;
+function watchForms(initial,active){
+  const badges=document.querySelectorAll('.formBadge');
+  const label=me.user.role==='team'?' for your team':'';
+  function show(ids){
+    const total=ids.length, title=total+' unanswered preference form'+(total===1?'':'s')+label;
+    for(const el of badges){
+      el.hidden=!total;
+      const count=total?String(total):'';
+      if(el.textContent!==count)el.textContent=count;
+      el.setAttribute('aria-label',title);
+      const link=el.closest('a');
+      link.title=total?title:'';
+      link.href=total?'#availability/'+ids[0]:'#availability';
+    }
+    const picker=$('#window');
+    if(picker){
+      const pending=new Set(ids);
+      for(const opt of picker.options){
+        const name=opt.dataset.name??=opt.text;
+        const text=name+(pending.has(+opt.value)?' · Unanswered':'');
+        if(opt.text!==text)opt.text=text;
+      }
+    }
+  }
+  let timer,checking=false;
+  function later(){
+    if(active()&&!document.hidden)timer=setTimeout(check,12000+Math.random()*4000);
+  }
+  async function check(){
+    clearTimeout(timer);
+    if(!active()||document.hidden||checking)return;
+    checking=true;
+    try{
+      const ids=await api('schedule/pending-forms');
+      if(active())show(ids);
+    }catch{/* Keep the previous count during a network interruption. */}
+    finally{checking=false;later()}
+  }
+  document.addEventListener('visibilitychange',check);
+  stopForms=()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',check)};
+  if(initial){show(initial);later()}else check();
 }
-pref.addEventListener('change',()=>{paused=pref.matches;motionControl()});
 async function route(){
+ stopForms?.();stopForms=null;
  const id=++version,active=()=>id===version;
  if(modal.open)modal.close();
  try{
@@ -168,17 +206,40 @@ async function route(){
   const current=location.hash.slice(1)||'calendar',page=current.split('/')[0];
   const admin=me.user.role==='admin';
   chrome(current);
-  $('footer .wrap').insertAdjacentHTML('beforeend','<button type="button" class="plain" id="motion"></button>');
-  motionControl();
+  if(admin&&me.product.schedule){
+    const badge=$('#requestBadge');
+    let last;
+    const count=async()=>{
+      if(!active())return;
+      if(!document.hidden)try{
+        const r=await api('schedule/request-count');
+        if(!active())return;
+        const n=r.judge+r.team;
+        badge.hidden=!n;badge.textContent=String(n);
+        badge.title=r.judge+' judge requests · '+r.team+' team requests';
+        if(page==='requests'&&last!==undefined&&last!==n){
+          if(!modal.open&&!main.contains(document.activeElement))return route();
+          toast('Requests changed. Refresh to see the latest list.');
+        }
+        last=n;
+      }catch{}
+      if(active())setTimeout(count,8000);
+    };
+    count();
+    const tab=$('nav .current');
+    if(tab)tab.parentElement.scrollLeft=Math.max(0,tab.offsetLeft-tab.parentElement.offsetLeft-16);
+  }
+  let pendingForms;
   main.className='wrap workspace';
   if(admin&&!me.demo&&current==='checks'){
     const {checks}=await import('./checks.js');
     if(active())await checks(me,active);
-  }else if(['calendar','availability'].includes(page)||(admin&&['plan','notifications'].includes(page))){
+  }else if(['calendar','availability'].includes(page)||(admin&&['plan','notifications','requests'].includes(page))){
     const {schedulePage}=await import('./schedule.js');
-    if(active())await schedulePage(me,current,active,route);
+    if(active())pendingForms=await schedulePage(me,current,active,route);
   }else if(me.user.role==='judge'&&/^team\/[0-9]+$/.test(current))await team(+current.slice(5),active,me.product);
   else location.replace('/#calendar');
+  if(active()&&!admin&&me.product.schedule)watchForms(pendingForms,active);
   if(active())window.scrollTo(0,0);
  }catch(e){
   if(active())main.innerHTML=blank('Unable to open this page',e.message,'CircleAlert')+'<a class="outline" href="/">Return to calendar</a>';

@@ -4,25 +4,31 @@ export async function checks(me,active){
   const g=me.product.schedule?await api('schedule/status'):null;
   if(!active())return;
   const callback=location.origin+'/api/schedule/callback';
-  main.innerHTML=`<section class="panel verify">
-    <div class="eyebrow"><i></i> ${me.local?'Local trial':'Production'} · Administrator</div>
-    <h1>Live checks</h1>
-    <p>Verify the services used by your event. Only administrators can open this page.</p>
-    <article><h2>${icon('Mail',22)} Email delivery</h2>
-      <p>You signed in with a real email code. ${me.provider==='gmail'?'Check the Gmail send acknowledgment.':'Check the latest Resend event for that message.'}</p>
-      <button id="receipt" class="outline">Check delivery</button>
-      <p role="status" id="mailResult"></p>
-    </article>
-    ${g?`<article>
-      <h2>${icon('Clock3',22)} Google Calendar and Meet</h2>
-      <p>${g.connected?'Organizer connected.':g.configured?'Authorize your organizer account to create meetings.':'Add both Google client settings in .env, then restart the server.'}</p>
-      <p>Authorized redirect URI<br><code>${esc(callback)}</code></p>
-      ${g.configured?`<button class="outline" id="organizer">${g.connected?'Reconnect organizer':'Connect Google Calendar'}</button>`:''}
-      ${g.connected?`<p>This test creates a private event for tomorrow, checks its Meet link, moves it by one minute and deletes it. It has no guests. Keep the server running until it finishes.</p>
-      <button class="primary" id="probe">Run private Meet test</button>`:''}
-      <p role="status" id="googleResult"></p>
-    </article>`:''}
-  </section>`;
+  main.innerHTML=`<div class="checksDesk">
+    <div class="heading"><div class="eyebrow"><i></i> ${me.local?'Local trial':'Production'} · Administrator</div>
+      <h1>Live checks</h1><p>Verify email delivery and test the organizer’s calendar before sending invitations.</p></div>
+    <div class="checkGrid">
+      <article class="panel section service">
+        <div class="flex between"><span class="symbol">${icon('Mail',24)}</span><span class="chip">${me.provider==='gmail'?'Gmail':'Resend'}</span></div>
+        <h2>Email delivery</h2>
+        <p>${me.provider==='gmail'?'Check whether Gmail accepted the sign-in email for this session.':'Check the latest delivery event for the code you used to sign in.'}</p>
+        <div class="serviceNote"><b>Signed in as</b><small>${esc(me.user.email)}</small></div>
+        <div class="checkActions"><button id="receipt" class="outline">Check delivery</button></div>
+        <div role="status" id="mailResult"></div>
+      </article>
+      ${g?`<article class="panel section service">
+        <div class="flex between"><span class="symbol">${icon('Clock3',24)}</span>
+          <span class="chip ${g.connected?'good':'wait'}">${g.connected?'Organizer connected':g.configured?'Awaiting connection':'Setup needed'}</span></div>
+        <h2>Google Calendar and Meet</h2>
+        <p>${g.connected?'Create a private event for tomorrow, verify its Meet link, move it by one minute and delete it. No guests will be invited. Keep the server running.':g.configured?'Authorize the event organizer to create meetings and generate Meet links.':'Add both Google client settings in .env and restart the server.'}</p>
+        <div class="serviceNote"><b>Authorized redirect URI</b><code>${esc(callback)}</code></div>
+        <div class="checkActions">
+          ${g.configured?`<button class="outline" id="organizer">${g.connected?'Reconnect organizer':'Connect Google Calendar'}</button>`:''}
+          ${g.connected?'<button class="primary" id="probe">Run private Meet test</button>':''}
+        </div>
+        <div role="status" id="googleResult"></div>
+      </article>`:''}
+    </div></div>`;
   const bind=(button,result,fn)=>{
     const el=$(button),out=$(result);
     if(el)el.onclick=()=>busy(el,async()=>{

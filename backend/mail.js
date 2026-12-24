@@ -18,7 +18,10 @@ export function makeMailer(store, cfg) {
     });
     return gate;
   }
-  async function deliver(to, subject, text, id, otp=false) {
+  function deliver(to, subject, text, id, otp=false) {
+    return sendMessage(to,subject,text,id,otp,false);
+  }
+  async function sendMessage(to,subject,text,id,otp,reserved) {
     const day=new Date().toISOString().slice(0,10);
     if(!cfg.demo || cfg.enforceQuota){
       const n=sql(`INSERT INTO mail_quota VALUES(?,1) ON CONFLICT(day) DO UPDATE SET used=used+1
@@ -31,7 +34,7 @@ export function makeMailer(store, cfg) {
     // Retries reuse the same provider key. Keep OTP retries short.
     let r;
     for(let attempt=0;attempt<3;attempt++){
-      await pace();
+      if(!reserved||attempt>0)await pace();
       if(otp&&!sql('SELECT 1 FROM otp_sessions WHERE id=? AND used_at IS NULL AND expires_at>?').get(id,Date.now()))
         throw Error('Mail service code no longer current. Request a new code.');
       if(gmail){
@@ -76,20 +79,33 @@ export function makeMailer(store, cfg) {
     try {
       // Gmail has no idempotency key. Leave ambiguous sends for a person to verify.
       if(gmail)sql("UPDATE email_jobs SET status='failed',last_error='Interrupted. Check Gmail Sent before retrying.' WHERE status='sending' AND updated_at<?").run(Date.now()-60000);
-      for (;;) {
-        const job=tx(()=>sql(`UPDATE email_jobs SET status='sending', attempts=attempts+1,updated_at=?
-          WHERE id=(SELECT id FROM email_jobs WHERE status='pending' OR
-          (status='sending' AND updated_at<?) ORDER BY id LIMIT 1) RETURNING *`).get(Date.now(),gmail?0:Date.now()-60000));
-        if (!job) break;
-        let status=cfg.demo?'simulated':'sent', error=null;
-        try { await deliver(job.recipient,job.subject,job.body,job.dedupe_key); }
-        catch (e) {
-          status='failed';
-          error=/^Mail service /.test(e.message)?e.message:'Mail connection failed or timed out.';
-          console.warn('Delivery failed for job',job.id,error);
+      // Recover abandoned sends once per drain. Never reclaim an active sibling's job.
+      const cutoff=gmail?0:Date.now()-60000;
+      const parallel=cfg.mailWorkers>1&&!cfg.local&&!cfg.demo&&!cfg.transport;
+      const available=sql("SELECT 1 FROM email_jobs WHERE status='pending' OR (status='sending' AND updated_at<?) LIMIT 1");
+      async function worker(){
+        for (;;) {
+          // Wait before claiming so cancellations can still remove unsent notices.
+          if(parallel){
+            if(!available.get(cutoff))return;
+            await pace();
+          }
+          const job=tx(()=>sql(`UPDATE email_jobs SET status='sending', attempts=attempts+1,updated_at=?
+            WHERE id=(SELECT id FROM email_jobs WHERE status='pending' OR
+            (status='sending' AND updated_at<?) ORDER BY id LIMIT 1) RETURNING *`).get(Date.now(),cutoff));
+          if (!job) break;
+          let status=cfg.demo?'simulated':'sent', error=null;
+          try { await sendMessage(job.recipient,job.subject,job.body,job.dedupe_key,false,parallel); }
+          catch (e) {
+            status='failed';
+            error=/^Mail service /.test(e.message)?e.message:'Mail connection failed or timed out.';
+            console.warn('Delivery failed for job',job.id,error);
+          }
+          sql('UPDATE email_jobs SET status=?,last_error=?,updated_at=?,sent_at=? WHERE id=?').run(status,error,Date.now(),error?null:Date.now(),job.id);
         }
-        sql('UPDATE email_jobs SET status=?,last_error=?,updated_at=?,sent_at=? WHERE id=?').run(status,error,Date.now(),error?null:Date.now(),job.id);
       }
+      const results=await Promise.allSettled(Array.from({length:parallel?cfg.mailWorkers:1},worker));
+      for(const result of results)if(result.status==='rejected')throw result.reason;
     } catch(e) { console.error('Outbox error', e.message); }
     finally { running=false; }
   }
